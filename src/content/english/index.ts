@@ -1,5 +1,6 @@
 import type { Assessment, Lesson, Question, Topic } from "@/lib/content/types";
 import { opts, t } from "../helpers";
+import { englishMoreLessons, englishMoreQuestions } from "./more";
 
 // AQA GCSE English Language (8700). Practice questions are written for TUTOR, not taken from
 // official papers. Welsh text is a draft awaiting teacher review. The Welsh version explains the
@@ -120,15 +121,15 @@ const persuasive: Lesson = {
   },
 };
 
-export const englishLessons = [language, persuasive];
+export const englishLessons = [language, persuasive, ...englishMoreLessons];
 
 const topic = (id: string, en: string, cy: string, specNote: string, lessons: string[]): Topic => ({ id, subjectId: "english-language", title: { en, cy }, specNote, lessons, planned: [] });
 export const englishTopics: Topic[] = [
-  topic("eng-reading", "Reading and analysis", "Darllen a dadansoddi", "AQA 8700 Reading", ["eng-language-analysis"]),
-  topic("eng-writing", "Writing", "Ysgrifennu", "AQA 8700 Writing", ["eng-persuasive-writing"]),
+  topic("eng-reading", "Reading and analysis", "Darllen a dadansoddi", "AQA 8700 Reading", ["eng-language-analysis", "eng-inference", "eng-structure", "eng-evaluation", "eng-viewpoints"]),
+  topic("eng-writing", "Writing", "Ysgrifennu", "AQA 8700 Writing", ["eng-persuasive-writing", "eng-descriptive", "eng-narrative", "eng-punctuation", "eng-writing-forms"]),
 ];
 
-export const englishQuestions: Question[] = [
+const englishQuestions1: Question[] = [
   {
     id: "eng-1", topicId: "eng-reading", kind: "mcq", marks: 1,
     prompt: t("'The wind clawed at the windows.' Which technique is used?", "'Crafangodd y gwynt wrth y ffenestri.' Pa dechneg a ddefnyddir?"),
@@ -207,12 +208,14 @@ export const englishQuestions: Question[] = [
   },
 ];
 
+export const englishQuestions: Question[] = [...englishQuestions1, ...englishMoreQuestions];
+
 const ids = (a: number, b: number) => Array.from({ length: b - a + 1 }, (_, i) => `eng-${a + i}`);
 export const englishAssessments: Assessment[] = [
   {
     id: "eng-unit", kind: "unit", subjectId: "english-language",
-    title: { en: "English Language starter test", cy: "Prawf cychwynnol Iaith Saesneg" },
-    description: { en: "Analysing language and persuasive writing. Practice questions, not an official paper.", cy: "Dadansoddi iaith ac ysgrifennu perswadiol. Cwestiynau ymarfer, nid papur swyddogol." },
-    questionIds: ids(1, 8), minutes: 25,
+    title: { en: "English Language unit test", cy: "Prawf uned Iaith Saesneg" },
+    description: { en: "Reading, analysis, comparison and writing skills. Practice questions, not an official paper.", cy: "Sgiliau darllen, dadansoddi, cymharu ac ysgrifennu. Cwestiynau ymarfer, nid papur swyddogol." },
+    questionIds: ids(1, 32), minutes: 60,
   },
 ];

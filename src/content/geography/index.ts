@@ -1,5 +1,6 @@
 import type { Assessment, Lesson, Question, Topic } from "@/lib/content/types";
 import { opts, t } from "../helpers";
+import { geographyMoreLessons, geographyMoreQuestions, geographyMoreTopics } from "./more";
 
 // AQA GCSE Geography (8035). Practice questions are written for TUTOR, not taken from official
 // papers. Case studies are not included: use the ones your class has studied. Welsh text is a
@@ -120,15 +121,16 @@ const rivers: Lesson = {
   },
 };
 
-export const geographyLessons = [tectonics, rivers];
+export const geographyLessons = [tectonics, rivers, ...geographyMoreLessons];
 
 const topic = (id: string, en: string, cy: string, specNote: string, lessons: string[]): Topic => ({ id, subjectId: "geography", title: { en, cy }, specNote, lessons, planned: [] });
 export const geographyTopics: Topic[] = [
-  topic("geog-hazards", "Natural hazards", "Peryglon naturiol", "AQA 3.1.1", ["geog-tectonics"]),
-  topic("geog-landscapes", "Physical landscapes", "Tirweddau ffisegol", "AQA 3.1.2", ["geog-rivers"]),
+  topic("geog-hazards", "Natural hazards", "Peryglon naturiol", "AQA 3.1.1", ["geog-tectonics", "geog-tropical-storms"]),
+  topic("geog-landscapes", "Physical landscapes", "Tirweddau ffisegol", "AQA 3.1.2", ["geog-rivers", "geog-coasts"]),
+  ...geographyMoreTopics,
 ];
 
-export const geographyQuestions: Question[] = [
+const geographyQuestions1: Question[] = [
   {
     id: "geog-1", topicId: "geog-hazards", kind: "mcq", marks: 1,
     prompt: t("Which type of plate boundary has two plates moving apart?", "Pa fath o ffin plât sydd â dau blât yn symud oddi wrth ei gilydd?"),
@@ -210,12 +212,14 @@ export const geographyQuestions: Question[] = [
   },
 ];
 
+export const geographyQuestions: Question[] = [...geographyQuestions1, ...geographyMoreQuestions];
+
 const ids = (a: number, b: number) => Array.from({ length: b - a + 1 }, (_, i) => `geog-${a + i}`);
 export const geographyAssessments: Assessment[] = [
   {
     id: "geog-unit", kind: "unit", subjectId: "geography",
-    title: { en: "Geography starter test", cy: "Prawf cychwynnol daearyddiaeth" },
-    description: { en: "Tectonic hazards and rivers. Practice questions, not an official paper. Case study answers need your own class examples.", cy: "Peryglon tectonig ac afonydd. Cwestiynau ymarfer, nid papur swyddogol. Mae atebion astudiaeth achos angen enghreifftiau eich dosbarth eich hun." },
-    questionIds: ids(1, 8), minutes: 20,
+    title: { en: "Geography unit test", cy: "Prawf uned daearyddiaeth" },
+    description: { en: "Hazards, landscapes, climate, ecosystems, urban issues, development, resources and map skills. Practice questions, not an official paper. Case study answers need your own class examples.", cy: "Peryglon, tirweddau, hinsawdd, ecosystemau, materion trefol, datblygiad, adnoddau a sgiliau mapiau. Cwestiynau ymarfer, nid papur swyddogol. Mae atebion astudiaeth achos angen enghreifftiau eich dosbarth eich hun." },
+    questionIds: ids(1, 32), minutes: 55,
   },
 ];

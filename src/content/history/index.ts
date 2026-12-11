@@ -1,5 +1,6 @@
 import type { Assessment, Lesson, Question, Topic } from "@/lib/content/types";
 import { opts, t } from "../helpers";
+import { historyMoreLessons, historyMoreQuestions, historyMoreTopics } from "./more";
 
 // AQA GCSE History (8145), Conflict and tension 1918 to 1939. Practice questions are written for
 // TUTOR, not taken from official papers. Welsh text is a draft awaiting teacher review.
@@ -119,14 +120,15 @@ const league: Lesson = {
   },
 };
 
-export const historyLessons = [versailles, league];
+export const historyLessons = [versailles, league, ...historyMoreLessons];
 
 const topic = (id: string, en: string, cy: string, specNote: string, lessons: string[]): Topic => ({ id, subjectId: "history", title: { en, cy }, specNote, lessons, planned: [] });
 export const historyTopics: Topic[] = [
-  topic("hist-conflict", "Conflict and tension, 1918 to 1939", "Gwrthdaro a thensiwn, 1918 i 1939", "AQA 8145 period study", ["hist-versailles", "hist-league"]),
+  topic("hist-conflict", "Conflict and tension, 1918 to 1939", "Gwrthdaro a thensiwn, 1918 i 1939", "AQA 8145 period study", ["hist-versailles", "hist-league", "hist-hitler-foreign", "hist-appeasement", "hist-ww2-outbreak"]),
+  ...historyMoreTopics,
 ];
 
-export const historyQuestions: Question[] = [
+const historyQuestions1: Question[] = [
   {
     id: "hist-1", topicId: "hist-conflict", kind: "mcq", marks: 1,
     prompt: t("Which leader wanted to punish Germany most severely at Versailles?", "Pa arweinydd oedd eisiau cosbi'r Almaen fwyaf llym yn Versailles?"),
@@ -200,12 +202,14 @@ export const historyQuestions: Question[] = [
   },
 ];
 
+export const historyQuestions: Question[] = [...historyQuestions1, ...historyMoreQuestions];
+
 const ids = (a: number, b: number) => Array.from({ length: b - a + 1 }, (_, i) => `hist-${a + i}`);
 export const historyAssessments: Assessment[] = [
   {
     id: "hist-unit", kind: "unit", subjectId: "history",
-    title: { en: "History starter test", cy: "Prawf cychwynnol hanes" },
-    description: { en: "Versailles and the League of Nations. Practice questions, not an official paper.", cy: "Versailles a Chynghrair y Cenhedloedd. Cwestiynau ymarfer, nid papur swyddogol." },
-    questionIds: ids(1, 8), minutes: 25,
+    title: { en: "History unit test", cy: "Prawf uned hanes" },
+    description: { en: "Versailles, Weimar Germany, the Nazi rise to power, appeasement, the outbreak of war and the origins of the Cold War. Practice questions, not an official paper.", cy: "Versailles, yr Almaen dan Weimar, cynnydd y Natsïaid, dyhuddo, dechrau'r rhyfel a tharddiad y Rhyfel Oer. Cwestiynau ymarfer, nid papur swyddogol." },
+    questionIds: ids(1, 32), minutes: 55,
   },
 ];
