@@ -2,7 +2,7 @@
 
 TUTOR is a GCSE revision platform with lessons, flashcards, practice tests and an AI tutor. Every screen works in English and Welsh, and switching language keeps your progress.
 
-Biology is the first subject being built out. Seventeen lessons covering cell biology and organisation (AQA 8461, sections 4.1 and 4.2) are written in both languages, with worked examples, key terms, end-of-lesson quizzes and a 79-question bank. Only the first six lessons have diagrams. Every lesson also has a plainer Simpler version, chosen with a switch on the lesson page. The rest of the catalogue lists the subjects and qualifications the platform is designed to grow into.
+Biology is the most developed subject. Seventeen lessons covering cell biology and organisation (AQA 8461, sections 4.1 and 4.2) are written in both languages, with worked examples, key terms, end-of-lesson quizzes and a 79-question bank. Only the first six lessons have diagrams. Every lesson also has a plainer Simpler version, chosen with a switch on the lesson page. Seven other core subjects have a starter set of lessons: Maths (9 lessons, 36 questions), Chemistry, Physics and Computer Science (3 lessons and 12 questions each), Geography, History and English Language (2 lessons and 8 questions each). These have no diagrams and no Simpler version yet, and Geography and History have no case studies, so students need their class examples. The rest of the catalogue lists the subjects and qualifications the platform is designed to grow into.
 
 ## Current state
 
@@ -92,7 +92,7 @@ src/
   app/auth/callback  Magic-link sign-in
   proxy.ts           Sends bare URLs to the right language and refreshes the Supabase session
   components/        Shell, lesson renderer, diagrams, question types, page views
-  content/biology/   Biology lessons and questions
+  content/<subject>/ Lessons, questions, topics and tests for each subject
   lib/content/       Content types, the subject catalogue and lookups
   lib/i18n/          Interface text in English (en.ts) and Welsh (cy.ts)
   lib/progress/      Browser progress store, Supabase writes and merging
@@ -125,7 +125,7 @@ Foundation (done): repository, architecture, database schema, auth, bilingual in
 Next:
 
 - Biology: infection and response (4.3), then bioenergetics, homeostasis, inheritance and ecology. Cell biology (4.1) and organisation (4.2) are written.
-- Other core subjects in depth after Biology: Chemistry, Physics, Maths, Geography, History, Computer Science.
+- Grow the other core subjects past their starter sets, Maths first, then Chemistry, Physics, Computer Science, Geography, History and English Language. Add diagrams and Simpler versions.
 - Map Biology lessons to Edexcel, OCR, WJEC Eduqas and the Made-for-Wales Integrated Science specification.
 - Review of the Welsh lesson text by a Welsh-speaking Biology teacher.
 - Check the catalogue against board specifications and set `verified: true`.

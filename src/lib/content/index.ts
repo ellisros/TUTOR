@@ -1,12 +1,19 @@
 import { biologyAssessments, biologyLessons, biologyQuestions, biologyTopics } from "@/content/biology";
+import { mathsAssessments, mathsLessons, mathsQuestions, mathsTopics } from "@/content/maths";
+import { chemistryAssessments, chemistryLessons, chemistryQuestions, chemistryTopics } from "@/content/chemistry";
+import { physicsAssessments, physicsLessons, physicsQuestions, physicsTopics } from "@/content/physics";
+import { computerScienceAssessments, computerScienceLessons, computerScienceQuestions, computerScienceTopics } from "@/content/computer-science";
+import { englishAssessments, englishLessons, englishQuestions, englishTopics } from "@/content/english";
+import { geographyAssessments, geographyLessons, geographyQuestions, geographyTopics } from "@/content/geography";
+import { historyAssessments, historyLessons, historyQuestions, historyTopics } from "@/content/history";
 import type { Locale } from "@/lib/i18n/config";
 import type { Assessment, Block, Lesson, Question, Term, Topic } from "./types";
 
 // Register each subject's content here. Everything else reads through these lookups.
-export const lessons: Lesson[] = [...biologyLessons];
-export const topics: Topic[] = [...biologyTopics];
-export const questions: Question[] = [...biologyQuestions];
-export const assessments: Assessment[] = [...biologyAssessments];
+export const lessons: Lesson[] = [...biologyLessons, ...mathsLessons, ...chemistryLessons, ...physicsLessons, ...computerScienceLessons, ...geographyLessons, ...historyLessons, ...englishLessons];
+export const topics: Topic[] = [...biologyTopics, ...mathsTopics, ...chemistryTopics, ...physicsTopics, ...computerScienceTopics, ...geographyTopics, ...historyTopics, ...englishTopics];
+export const questions: Question[] = [...biologyQuestions, ...mathsQuestions, ...chemistryQuestions, ...physicsQuestions, ...computerScienceQuestions, ...geographyQuestions, ...historyQuestions, ...englishQuestions];
+export const assessments: Assessment[] = [...biologyAssessments, ...mathsAssessments, ...chemistryAssessments, ...physicsAssessments, ...computerScienceAssessments, ...geographyAssessments, ...historyAssessments, ...englishAssessments];
 
 const byId = <T extends { id: string }>(list: T[]) => new Map(list.map((x) => [x.id, x]));
 export const lessonById = byId(lessons);
