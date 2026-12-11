@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, CardsIcon, SparkIcon } from "@/components/icons";
-import { LessonBlocks } from "@/components/lesson-blocks";
+import { LessonReader } from "@/components/lesson-reader";
 import { LessonActions } from "@/components/lesson-actions";
 import { lessonById, lessons, topicById } from "@/lib/content";
 import { boardById, qualificationById, subjectById } from "@/lib/content/catalogue";
@@ -59,7 +59,7 @@ export default async function LessonPage({ params }: PageProps<"/[lang]/learn/[l
         )}
       </header>
 
-      <LessonBlocks blocks={lesson.body[locale]} t={t} />
+      <LessonReader standard={lesson.body[locale]} simple={lesson.simple?.[locale]} t={t} />
 
       <div className="mt-10 grid gap-3 sm:grid-cols-2">
         <Link href={`${base}/flashcards/lesson-${lesson.id}`} className="card flex items-center gap-3 p-4 font-semibold transition hover:-translate-y-0.5 hover:shadow-lift">

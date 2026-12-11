@@ -63,6 +63,8 @@ export type Lesson = {
   specRefs: { qualificationId: string; ref: string }[];
   /** Each language is written separately, not translated line by line. */
   body: L<Block[]>;
+  /** Plainer-language version of the same lesson. Same term ids as `body`. */
+  simple?: L<Block[]>;
   quiz: string[];
   /** Review state of the Welsh text. */
   cyStatus: "draft" | "reviewed";

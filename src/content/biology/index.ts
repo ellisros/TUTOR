@@ -1,4 +1,7 @@
-import type { Assessment, Topic } from "@/lib/content/types";
+import type { L } from "@/lib/i18n/config";
+import type { Assessment, Block, Lesson, Topic } from "@/lib/content/types";
+import { simpleCellBiology } from "./simple-cell-biology";
+import { simpleOrganisation } from "./simple-organisation";
 import { animalPlantCells, eukaryotesProkaryotes, microscopy } from "./lessons-cell-structure";
 import { activeTransport, diffusion, osmosis } from "./lessons-transport";
 import { mitosis, stemCells } from "./lessons-cell-division";
@@ -25,7 +28,9 @@ const cellLessons = [
 
 const organisationLessons = [levelsOfOrganisation, digestion, enzymes, heartAndVessels, blood, heartDisease, plantOrganisation];
 
-export const biologyLessons = [...cellLessons, ...organisationLessons];
+const simple: Record<string, L<Block[]>> = { ...simpleCellBiology, ...simpleOrganisation };
+
+export const biologyLessons: Lesson[] = [...cellLessons, ...organisationLessons].map((l) => (simple[l.id] ? { ...l, simple: simple[l.id] } : l));
 
 export const biologyTopics: Topic[] = [
   {

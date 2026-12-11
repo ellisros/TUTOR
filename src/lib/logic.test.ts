@@ -94,6 +94,14 @@ describe("content integrity", () => {
       expect(termIds("cy"), lesson.id).toEqual(termIds("en"));
       expect(lesson.body.cy.length, lesson.id).toBe(lesson.body.en.length);
       lesson.body.en.forEach((b, i) => expect(lesson.body.cy[i].type, `${lesson.id} block ${i}`).toBe(b.type));
+      if (lesson.simple) {
+        const simpleTerms = (loc: (typeof locales)[number]) =>
+          lesson.simple![loc].flatMap((b) => (b.type === "terms" ? b.items.map((i) => i.id) : []));
+        expect(simpleTerms("en"), `${lesson.id} simple`).toEqual(termIds("en"));
+        expect(simpleTerms("cy"), `${lesson.id} simple`).toEqual(termIds("en"));
+        expect(lesson.simple.cy.length, `${lesson.id} simple`).toBe(lesson.simple.en.length);
+        lesson.simple.en.forEach((b, i) => expect(lesson.simple!.cy[i].type, `${lesson.id} simple block ${i}`).toBe(b.type));
+      }
       for (const id of lesson.quiz) expect(questionById.has(id), id).toBe(true);
       for (const ref of lesson.specRefs) expect(qualificationById.has(ref.qualificationId), ref.qualificationId).toBe(true);
     }
