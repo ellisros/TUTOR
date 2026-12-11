@@ -3,10 +3,14 @@ import { animalPlantCells, eukaryotesProkaryotes, microscopy } from "./lessons-c
 import { activeTransport, diffusion, osmosis } from "./lessons-transport";
 import { mitosis, stemCells } from "./lessons-cell-division";
 import { culturingMicroorganisms, specialisation } from "./lessons-specialisation-culture";
+import { blood, heartAndVessels, heartDisease } from "./lessons-circulation";
+import { digestion, enzymes, levelsOfOrganisation } from "./lessons-organisation";
+import { plantOrganisation } from "./lessons-plant-organisation";
+import { organisationQuestions } from "./questions-organisation";
 import { cellBiologyQuestions } from "./questions-cell-biology";
 import { cellBiologyQuestions2 } from "./questions-cell-biology-2";
 
-export const biologyLessons = [
+const cellLessons = [
   eukaryotesProkaryotes,
   animalPlantCells,
   microscopy,
@@ -19,13 +23,17 @@ export const biologyLessons = [
   stemCells,
 ];
 
+const organisationLessons = [levelsOfOrganisation, digestion, enzymes, heartAndVessels, blood, heartDisease, plantOrganisation];
+
+export const biologyLessons = [...cellLessons, ...organisationLessons];
+
 export const biologyTopics: Topic[] = [
   {
     id: "bio-cell-biology",
     subjectId: "biology",
     title: { en: "Cell biology", cy: "Bioleg celloedd" },
     specNote: "AQA 4.1",
-    lessons: biologyLessons.map((l) => l.id),
+    lessons: cellLessons.map((l) => l.id),
     planned: [],
   },
   {
@@ -33,12 +41,8 @@ export const biologyTopics: Topic[] = [
     subjectId: "biology",
     title: { en: "Organisation", cy: "Trefniadaeth" },
     specNote: "AQA 4.2",
-    lessons: [],
-    planned: [
-      { en: "Enzymes and digestion", cy: "Ensymau a threulio" },
-      { en: "The heart and blood vessels", cy: "Y galon a phibellau gwaed" },
-      { en: "Plant tissues and transpiration", cy: "Meinweoedd planhigion a thrydarthiad" },
-    ],
+    lessons: organisationLessons.map((l) => l.id),
+    planned: [],
   },
   {
     id: "bio-infection",
@@ -105,6 +109,54 @@ export const biologyAssessments: Assessment[] = [
     minutes: 20,
   },
   {
+    id: "bio-digestion-test",
+    kind: "topic",
+    subjectId: "biology",
+    title: { en: "Organisation and digestion", cy: "Trefniadaeth a threuliad" },
+    description: {
+      en: "Levels of organisation, digestive enzymes, bile, food tests and how enzymes work.",
+      cy: "Lefelau trefniadaeth, ensymau treulio, bustl, profion bwyd a sut mae ensymau'n gweithio.",
+    },
+    questionIds: ids(45, 59),
+    minutes: 25,
+  },
+  {
+    id: "bio-circulation-test",
+    kind: "topic",
+    subjectId: "biology",
+    title: { en: "Heart, blood and disease", cy: "Y galon, gwaed a chlefydau" },
+    description: {
+      en: "The heart, blood vessels, blood, coronary heart disease, risk factors and cancer.",
+      cy: "Y galon, pibellau gwaed, gwaed, clefyd coronaidd y galon, ffactorau risg a chanser.",
+    },
+    questionIds: ids(60, 74),
+    minutes: 25,
+  },
+  {
+    id: "bio-plant-organisation-test",
+    kind: "topic",
+    subjectId: "biology",
+    title: { en: "Plant organisation", cy: "Trefniadaeth planhigion" },
+    description: {
+      en: "Plant tissues, transpiration and translocation.",
+      cy: "Meinweoedd planhigion, trydarthiad a thrawsleoli.",
+    },
+    questionIds: ids(75, 79),
+    minutes: 10,
+  },
+  {
+    id: "bio-organisation-unit",
+    kind: "unit",
+    subjectId: "biology",
+    title: { en: "Organisation unit assessment", cy: "Asesiad uned trefniadaeth" },
+    description: {
+      en: "Every organisation question written so far, across all of AQA 4.2.",
+      cy: "Pob cwestiwn trefniadaeth sydd wedi'i ysgrifennu hyd yma, ar draws AQA 4.2 i gyd.",
+    },
+    questionIds: ids(45, 79),
+    minutes: 60,
+  },
+  {
     id: "bio-cell-biology-unit",
     kind: "unit",
     subjectId: "biology",
@@ -118,4 +170,4 @@ export const biologyAssessments: Assessment[] = [
   },
 ];
 
-export const biologyQuestions = [...cellBiologyQuestions, ...cellBiologyQuestions2];
+export const biologyQuestions = [...cellBiologyQuestions, ...cellBiologyQuestions2, ...organisationQuestions];

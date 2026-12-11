@@ -2,7 +2,7 @@
 
 TUTOR is a GCSE revision platform with lessons, flashcards, practice tests and an AI tutor. Every screen works in English and Welsh, and switching language keeps your progress.
 
-Biology is the first subject being built out. Ten lessons covering all of cell biology (AQA 8461, section 4.1) are written in both languages, with worked examples, key terms, end-of-lesson quizzes and a 44-question bank. Four of the ten have no diagrams yet. The rest of the catalogue lists the subjects and qualifications the platform is designed to grow into.
+Biology is the first subject being built out. Seventeen lessons covering cell biology and organisation (AQA 8461, sections 4.1 and 4.2) are written in both languages, with worked examples, key terms, end-of-lesson quizzes and a 79-question bank. Only the first six lessons have diagrams. The rest of the catalogue lists the subjects and qualifications the platform is designed to grow into.
 
 ## Current state
 
@@ -124,7 +124,7 @@ Foundation (done): repository, architecture, database schema, auth, bilingual in
 
 Next:
 
-- Biology: organisation (4.2), then infection and response (4.3), bioenergetics, homeostasis, inheritance and ecology. Cell biology (4.1) is written.
+- Biology: infection and response (4.3), then bioenergetics, homeostasis, inheritance and ecology. Cell biology (4.1) and organisation (4.2) are written.
 - Other core subjects in depth after Biology: Chemistry, Physics, Maths, Geography, History, Computer Science.
 - Map Biology lessons to Edexcel, OCR, WJEC Eduqas and the Made-for-Wales Integrated Science specification.
 - Review of the Welsh lesson text by a Welsh-speaking Biology teacher.
