@@ -2,7 +2,7 @@
 
 TUTOR is a GCSE revision platform with lessons, flashcards, practice tests and an AI tutor. Every screen works in English and Welsh, and switching language keeps your progress.
 
-Biology is the first subject being built out. Seventeen lessons covering cell biology and organisation (AQA 8461, sections 4.1 and 4.2) are written in both languages, with worked examples, key terms, end-of-lesson quizzes and a 79-question bank. Only the first six lessons have diagrams. The rest of the catalogue lists the subjects and qualifications the platform is designed to grow into.
+Biology is the first subject being built out. Seventeen lessons covering cell biology and organisation (AQA 8461, sections 4.1 and 4.2) are written in both languages, with worked examples, key terms, end-of-lesson quizzes and a 79-question bank. Only the first six lessons have diagrams. Every lesson also has a plainer Simpler version, chosen with a switch on the lesson page. The rest of the catalogue lists the subjects and qualifications the platform is designed to grow into.
 
 ## Current state
 
