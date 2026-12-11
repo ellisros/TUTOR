@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
   const { lang } = await params;
   if (!hasLocale(lang)) return {};
   return {
-    title: { default: "TUTOR", template: "%s · TUTOR" },
+    title: { default: "tutor", template: "%s · tutor" },
     description: getMessages(lang).meta.description,
     alternates: { languages: { en: "/en", cy: "/cy" } },
   };

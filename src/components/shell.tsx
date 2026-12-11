@@ -19,7 +19,7 @@ const NAV = [
 
 function Wordmark() {
   return (
-    <span className="marker font-display text-3xl text-ink">Tutor</span>
+    <span className="marker font-display text-3xl text-ink">tutor</span>
   );
 }
 
