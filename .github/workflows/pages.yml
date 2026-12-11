@@ -1,0 +1,48 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      # Pages hosts files only, so the server routes (AI, sign-in, locale redirect) are left out.
+      - name: Remove server-only code
+        run: rm -rf src/proxy.ts src/app/api src/app/auth
+      - run: npm run build
+        env:
+          PAGES: "1"
+      - name: Add a language redirect at the site root
+        run: |
+          printf '%s' '<!doctype html><meta charset="utf-8"><title>tutor</title><script>location.replace("/TUTOR/"+(navigator.language.slice(0,2)==="cy"?"cy":"en")+"/")</script><noscript><a href="/TUTOR/en/">English</a> <a href="/TUTOR/cy/">Cymraeg</a></noscript>' > out/index.html
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: out
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

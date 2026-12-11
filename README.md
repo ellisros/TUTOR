@@ -73,6 +73,10 @@ Create an API key at console.groq.com and put it in `GROQ_API_KEY`. When Supabas
 
 Import the GitHub repository in Vercel, add the environment variables above, and deploy. No other configuration is needed.
 
+### GitHub Pages demo
+
+Every push to `main` also publishes a static copy at https://ellisros.github.io/TUTOR/ (`.github/workflows/pages.yml`, built with `PAGES=1`). Pages only hosts files, so that copy has no AI tutor, no AI card generation and no sign-in. Lessons, tests, flashcards and progress (saved in the browser) all work. Use Vercel for the full app.
+
 ## Scripts
 
 ```bash

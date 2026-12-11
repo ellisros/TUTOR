@@ -1,10 +1,12 @@
 "use client";
 
+import { useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { SparkIcon } from "@/components/icons";
 import { PageHeader } from "@/components/shell";
-import { lessons } from "@/lib/content";
+import { lessonById, lessons, questionById } from "@/lib/content";
 import { useI18n } from "@/lib/i18n/client";
+import { fmt } from "@/lib/i18n/config";
 
 type Msg = { role: "user" | "assistant"; content: string };
 
@@ -32,6 +34,17 @@ function Reply({ text }: { text: string }) {
       })}
     </div>
   );
+}
+
+/** Opens the tutor on a lesson or test question named in the URL (?lesson= or ?question=). */
+export function TutorFromQuery() {
+  const { locale, t } = useI18n();
+  const sp = useSearchParams();
+  const question = questionById.get(sp.get("question") ?? "");
+  // A question from a test opens the tutor on the lesson that quizzes it, if there is one.
+  const lessonId = (lessonById.has(sp.get("lesson") ?? "") ? sp.get("lesson") : null) ?? (question && lessons.find((l) => l.quiz.includes(question.id))?.id);
+  const draft = question ? fmt(t.tutor.explainQuestion, { prompt: question.prompt[locale] }) : "";
+  return <TutorView key={`${lessonId}-${question?.id}`} initialLesson={lessonId ?? ""} initialDraft={draft} />;
 }
 
 export function TutorView({ initialLesson, initialDraft }: { initialLesson: string; initialDraft: string }) {
@@ -65,7 +78,7 @@ export function TutorView({ initialLesson, initialDraft }: { initialLesson: stri
       });
       if (!res.ok || !res.body) {
         const code = (await res.json().catch(() => ({}))).error;
-        throw new Error(code === "not_configured" ? t.tutor.notConfigured : code === "sign_in" ? t.tutor.signInRequired : t.tutor.error);
+        throw new Error(code === "not_configured" || res.status === 404 ? t.tutor.notConfigured : code === "sign_in" ? t.tutor.signInRequired : t.tutor.error);
       }
       const reader = res.body.getReader();
       const decoder = new TextDecoder();

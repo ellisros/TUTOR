@@ -54,7 +54,7 @@ export function FlashcardsView() {
         )}
       </PageHeader>
 
-      {creating && <DeckCreator onDone={(id) => (setCreating(false), id && router.push(`${base}/${id}`))} />}
+      {creating && <DeckCreator onDone={(id) => (setCreating(false), id && router.push(`${base}/custom?id=${id}`))} />}
 
       {due > 0 && (
         <Link href={`${base}/due`} className="card flex items-center justify-between gap-4 border-accent bg-accent-soft/60 p-5 transition hover:shadow-lift">
@@ -71,7 +71,7 @@ export function FlashcardsView() {
         {mine.length ? (
           <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {mine.map((d) => (
-              <DeckTile key={d.id} deck={d} p={p} href={`${base}/${d.id}`} />
+              <DeckTile key={d.id} deck={d} p={p} href={`${base}/custom?id=${d.id}`} />
             ))}
           </ul>
         ) : (

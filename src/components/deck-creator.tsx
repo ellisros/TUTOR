@@ -40,7 +40,8 @@ export function DeckCreator({ onDone }: { onDone: (deckId?: string) => void }) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ text: notes, locale }),
       });
-      const data = await res.json();
+      // A missing route means the static site, which has no AI.
+      const data = await res.json().catch(() => ({ error: res.status === 404 ? "not_configured" : "" }));
       if (!res.ok) throw new Error(data.error);
       replaceCards(data.cards);
     } catch (e) {

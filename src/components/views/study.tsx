@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 import { ArrowLeft, CheckIcon, TrashIcon } from "@/components/icons";
 import { allDueDeck, dueCards, findDeck, newCards, type StudyCard, type StudyDeck } from "@/lib/decks";
@@ -13,7 +13,10 @@ export function StudyView({ deckId }: { deckId: string }) {
   const { locale, t } = useI18n();
   const hydrated = useHydrated();
   const p = useProgress();
-  const deck = deckId === "due" ? allDueDeck(p, locale, t.flashcards.reviewDue) : findDeck(deckId, p, locale);
+  // Your own decks are unknown at build time, so they open on the shared "custom" route with ?id=.
+  const queryId = useSearchParams().get("id") ?? "";
+  const id = deckId === "custom" ? queryId : deckId;
+  const deck = id === "due" ? allDueDeck(p, locale, t.flashcards.reviewDue) : findDeck(id, p, locale);
   const back = `/${locale}/flashcards`;
 
   if (!hydrated) return <p className="text-ink-soft">{t.common.loading}</p>;
