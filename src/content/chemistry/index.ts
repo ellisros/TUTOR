@@ -1,5 +1,6 @@
 import type { Assessment, Lesson, Question, Topic } from "@/lib/content/types";
 import { opts, t } from "../helpers";
+import { chemistryMoreLessons, chemistryMoreQuestions, chemistryMoreTopics } from "./more";
 
 // AQA GCSE Chemistry (8462) sections 4.1, 4.2 and 4.4. Practice questions are written for TUTOR,
 // not taken from official papers. Welsh text is a draft awaiting teacher review.
@@ -197,15 +198,16 @@ const acids: Lesson = {
   },
 };
 
-export const chemistryLessons = [atoms, bonding, acids];
+export const chemistryLessons = [atoms, bonding, acids, ...chemistryMoreLessons];
 
 const topic = (id: string, en: string, cy: string, specNote: string, lessons: string[]): Topic => ({ id, subjectId: "chemistry", title: { en, cy }, specNote, lessons, planned: [] });
 export const chemistryTopics: Topic[] = [
   topic("chem-atomic", "Atomic structure and bonding", "Adeiledd atomig a bondio", "AQA 4.1, 4.2", ["chem-atoms", "chem-bonding"]),
-  topic("chem-reactions", "Chemical changes", "Newidiadau cemegol", "AQA 4.4", ["chem-acids"]),
+  topic("chem-reactions", "Chemical changes", "Newidiadau cemegol", "AQA 4.4", ["chem-acids", "chem-reactivity", "chem-electrolysis"]),
+  ...chemistryMoreTopics,
 ];
 
-export const chemistryQuestions: Question[] = [
+const chemistryQuestions1: Question[] = [
   {
     id: "chem-1", topicId: "chem-atomic", kind: "numeric", marks: 1,
     prompt: t("Sodium has atomic number 11 and mass number 23. How many neutrons does an atom of sodium have?", "Mae gan sodiwm rif atomig 11 a rhif màs 23. Faint o niwtronau sydd gan atom sodiwm?"),
@@ -316,12 +318,14 @@ export const chemistryQuestions: Question[] = [
   },
 ];
 
+export const chemistryQuestions: Question[] = [...chemistryQuestions1, ...chemistryMoreQuestions];
+
 const ids = (a: number, b: number) => Array.from({ length: b - a + 1 }, (_, i) => `chem-${a + i}`);
 export const chemistryAssessments: Assessment[] = [
   {
     id: "chem-unit", kind: "unit", subjectId: "chemistry",
-    title: { en: "Chemistry starter test", cy: "Prawf cychwynnol cemeg" },
-    description: { en: "Atoms, bonding and acids. Practice questions, not an official paper.", cy: "Atomau, bondio ac asidau. Cwestiynau ymarfer, nid papur swyddogol." },
-    questionIds: ids(1, 12), minutes: 25,
+    title: { en: "Chemistry unit test", cy: "Prawf uned cemeg" },
+    description: { en: "Atoms, bonding, reactions, energy, rates and hydrocarbons. Practice questions, not an official paper.", cy: "Atomau, bondio, adweithiau, egni, cyfraddau a hydrocarbonau. Cwestiynau ymarfer, nid papur swyddogol." },
+    questionIds: ids(1, 33), minutes: 60,
   },
 ];

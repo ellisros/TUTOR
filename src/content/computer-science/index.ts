@@ -1,5 +1,6 @@
 import type { Assessment, Lesson, Question, Topic } from "@/lib/content/types";
 import { opts, t } from "../helpers";
+import { computerScienceMoreLessons, computerScienceMoreQuestions, computerScienceMoreTopics } from "./more";
 
 // AQA GCSE Computer Science (8525) sections 3.1, 3.3 and 3.4. Practice questions are written for
 // TUTOR, not taken from official papers. Welsh text is a draft awaiting teacher review.
@@ -189,16 +190,17 @@ const logic: Lesson = {
   },
 };
 
-export const computerScienceLessons = [binary, algorithms, logic];
+export const computerScienceLessons = [binary, algorithms, logic, ...computerScienceMoreLessons];
 
 const topic = (id: string, en: string, cy: string, specNote: string, lessons: string[]): Topic => ({ id, subjectId: "computer-science", title: { en, cy }, specNote, lessons, planned: [] });
 export const computerScienceTopics: Topic[] = [
-  topic("cs-algorithms", "Algorithms", "Algorithmau", "AQA 3.1", ["cs-algorithms"]),
+  topic("cs-algorithms", "Algorithms", "Algorithmau", "AQA 3.1", ["cs-algorithms", "cs-computational-thinking"]),
   topic("cs-data", "Data representation", "Cynrychioli data", "AQA 3.3", ["cs-binary"]),
   topic("cs-logic", "Boolean logic", "Rhesymeg Boole", "AQA 3.4", ["cs-logic"]),
+  ...computerScienceMoreTopics,
 ];
 
-export const computerScienceQuestions: Question[] = [
+const computerScienceQuestions1: Question[] = [
   {
     id: "cs-1", topicId: "cs-data", kind: "mcq", marks: 1,
     prompt: t("What is the binary number 10110 in denary?", "Beth yw'r rhif deuaidd 10110 mewn degol?"),
@@ -294,12 +296,14 @@ export const computerScienceQuestions: Question[] = [
   },
 ];
 
+export const computerScienceQuestions: Question[] = [...computerScienceQuestions1, ...computerScienceMoreQuestions];
+
 const ids = (a: number, b: number) => Array.from({ length: b - a + 1 }, (_, i) => `cs-${a + i}`);
 export const computerScienceAssessments: Assessment[] = [
   {
     id: "cs-unit", kind: "unit", subjectId: "computer-science",
-    title: { en: "Computer Science starter test", cy: "Prawf cychwynnol cyfrifiadureg" },
-    description: { en: "Binary, algorithms and logic. Practice questions, not an official paper.", cy: "Deuaidd, algorithmau a rhesymeg. Cwestiynau ymarfer, nid papur swyddogol." },
-    questionIds: ids(1, 12), minutes: 25,
+    title: { en: "Computer Science unit test", cy: "Prawf cychwynnol cyfrifiadureg" },
+    description: { en: "Data, algorithms, programming, systems, networks, security and impacts. Practice questions, not an official paper.", cy: "Data, algorithmau, rhaglennu, systemau, rhwydweithiau, diogelwch ac effeithiau. Cwestiynau ymarfer, nid papur swyddogol." },
+    questionIds: ids(1, 33), minutes: 60,
   },
 ];

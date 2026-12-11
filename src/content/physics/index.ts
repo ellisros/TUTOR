@@ -1,5 +1,6 @@
 import type { Assessment, Lesson, Question, Topic } from "@/lib/content/types";
 import { opts, t } from "../helpers";
+import { physicsMoreLessons, physicsMoreQuestions, physicsMoreTopics } from "./more";
 
 // AQA GCSE Physics (8463) sections 4.1, 4.2 and 4.5. Practice questions are written for TUTOR,
 // not taken from official papers. Welsh text is a draft awaiting teacher review.
@@ -195,16 +196,17 @@ const circuits: Lesson = {
   },
 };
 
-export const physicsLessons = [energy, motion, circuits];
+export const physicsLessons = [energy, motion, circuits, ...physicsMoreLessons];
 
 const topic = (id: string, en: string, cy: string, specNote: string, lessons: string[]): Topic => ({ id, subjectId: "physics", title: { en, cy }, specNote, lessons, planned: [] });
 export const physicsTopics: Topic[] = [
   topic("phys-energy", "Energy", "Egni", "AQA 4.1", ["phys-energy"]),
-  topic("phys-electricity", "Electricity", "Trydan", "AQA 4.2", ["phys-circuits"]),
-  topic("phys-forces", "Forces and motion", "Grymoedd a symudiad", "AQA 4.5", ["phys-motion"]),
+  topic("phys-electricity", "Electricity", "Trydan", "AQA 4.2", ["phys-circuits", "phys-power"]),
+  topic("phys-forces", "Forces and motion", "Grymoedd a symudiad", "AQA 4.5", ["phys-motion", "phys-newton"]),
+  ...physicsMoreTopics,
 ];
 
-export const physicsQuestions: Question[] = [
+const physicsQuestions1: Question[] = [
   {
     id: "phys-1", topicId: "phys-energy", kind: "numeric", marks: 2,
     prompt: t("Calculate the kinetic energy of a 2 kg ball moving at 3 m/s, in joules.", "Cyfrifwch egni cinetig pêl 2 kg sy'n symud ar 3 m/s, mewn jouleau."),
@@ -287,12 +289,14 @@ export const physicsQuestions: Question[] = [
   },
 ];
 
+export const physicsQuestions: Question[] = [...physicsQuestions1, ...physicsMoreQuestions];
+
 const ids = (a: number, b: number) => Array.from({ length: b - a + 1 }, (_, i) => `phys-${a + i}`);
 export const physicsAssessments: Assessment[] = [
   {
     id: "phys-unit", kind: "unit", subjectId: "physics",
-    title: { en: "Physics starter test", cy: "Prawf cychwynnol ffiseg" },
-    description: { en: "Energy, motion and electricity. Practice questions, not an official paper.", cy: "Egni, symudiad a thrydan. Cwestiynau ymarfer, nid papur swyddogol." },
-    questionIds: ids(1, 12), minutes: 25,
+    title: { en: "Physics unit test", cy: "Prawf uned ffiseg" },
+    description: { en: "Energy, forces, electricity, particles, atoms, waves and magnetism. Practice questions, not an official paper.", cy: "Egni, grymoedd, trydan, gronynnau, atomau, tonnau a magnetedd. Cwestiynau ymarfer, nid papur swyddogol." },
+    questionIds: ids(1, 33), minutes: 60,
   },
 ];

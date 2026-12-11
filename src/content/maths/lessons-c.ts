@@ -1,0 +1,315 @@
+import type { Lesson } from "@/lib/content/types";
+import { refs } from "../helpers";
+
+// Welsh text is a draft awaiting teacher review.
+
+const BOARDS = ["aqa", "edexcel", "ocr", "eduqas"];
+const base = { subjectId: "mathematics", cyStatus: "draft" as const };
+
+export const indices: Lesson = {
+  ...base,
+  id: "math-indices-standard-form",
+  topicId: "math-number",
+  minutes: 12,
+  specRefs: refs("mathematics", BOARDS, "Number"),
+  quiz: ["mth-37", "mth-38", "mth-39"],
+  title: { en: "Indices and standard form", cy: "Indecsau a ffurf safonol" },
+  summary: {
+    en: "The laws of indices, negative and zero powers, and writing very large or small numbers in standard form.",
+    cy: "Deddfau indecsau, pwerau negatif a sero, ac ysgrifennu rhifau mawr iawn neu fach iawn mewn ffurf safonol.",
+  },
+  body: {
+    en: [
+      { type: "p", text: "An index (or power) tells you how many times to multiply a number by itself. In 5³, the base is 5 and the index is 3, so 5³ = 5 × 5 × 5 = 125." },
+      { type: "h", text: "The laws of indices" },
+      { type: "list", items: ["Multiplying with the same base: add the indices. aᵐ × aⁿ = aᵐ⁺ⁿ.", "Dividing with the same base: subtract the indices. aᵐ ÷ aⁿ = aᵐ⁻ⁿ.", "A power of a power: multiply the indices. (aᵐ)ⁿ = aᵐⁿ.", "Anything to the power 0 is 1. a⁰ = 1.", "A negative index means a reciprocal. a⁻ⁿ = 1 ÷ aⁿ."] },
+      { type: "example", title: "Simplify x⁵ × x² ÷ x³", steps: ["Add for the multiplication: x⁵ × x² = x⁷.", "Subtract for the division: x⁷ ÷ x³ = x⁴."], answer: "x⁴" },
+      { type: "example", title: "Work out 2⁻³", steps: ["A negative index means 1 over the positive power.", "2⁻³ = 1 ÷ 2³ = 1 ÷ 8 = 0.125."], answer: "1/8 or 0.125" },
+      { type: "callout", tone: "warning", text: "A negative index does not make the answer negative. 2⁻³ is a small positive number, not −8." },
+      { type: "h", text: "Standard form" },
+      { type: "p", text: "Standard form is a way to write very large or very small numbers as A × 10ⁿ, where A is at least 1 and less than 10, and n is a whole number." },
+      { type: "list", items: ["45 000 = 4.5 × 10⁴, because the decimal point moves 4 places left.", "0.0003 = 3 × 10⁻⁴, because the decimal point moves 4 places right, which gives a negative power."] },
+      { type: "example", title: "(3 × 10⁴) × (2 × 10³)", steps: ["Multiply the numbers: 3 × 2 = 6.", "Add the powers of 10: 10⁴ × 10³ = 10⁷.", "The answer 6 × 10⁷ is already in standard form."], answer: "6 × 10⁷" },
+      { type: "callout", tone: "tip", text: "After a calculation, check that the first number is between 1 and 10. If you get 12 × 10⁵, rewrite it as 1.2 × 10⁶." },
+      {
+        type: "terms",
+        items: [
+          { id: "index", term: "Index (power)", def: "The small raised number that shows how many times the base is multiplied by itself." },
+          { id: "reciprocal", term: "Reciprocal", def: "1 divided by a number. The reciprocal of 4 is 1/4." },
+          { id: "standard-form", term: "Standard form", def: "A number written as A × 10ⁿ, with A at least 1 and less than 10." },
+          { id: "base", term: "Base", def: "The number that is being multiplied by itself in a power." },
+        ],
+      },
+    ],
+    cy: [
+      { type: "p", text: "Mae indecs (neu bŵer) yn dweud wrthych sawl gwaith i luosi rhif ag ef ei hun. Yn 5³, y sail yw 5 a'r indecs yw 3, felly 5³ = 5 × 5 × 5 = 125." },
+      { type: "h", text: "Deddfau indecsau" },
+      { type: "list", items: ["Lluosi gyda'r un sail: adiwch yr indecsau. aᵐ × aⁿ = aᵐ⁺ⁿ.", "Rhannu gyda'r un sail: tynnwch yr indecsau. aᵐ ÷ aⁿ = aᵐ⁻ⁿ.", "Pŵer pŵer: lluoswch yr indecsau. (aᵐ)ⁿ = aᵐⁿ.", "Mae unrhyw beth i'r pŵer 0 yn 1. a⁰ = 1.", "Mae indecs negatif yn golygu cilydd. a⁻ⁿ = 1 ÷ aⁿ."] },
+      { type: "example", title: "Symleiddiwch x⁵ × x² ÷ x³", steps: ["Adiwch ar gyfer y lluosi: x⁵ × x² = x⁷.", "Tynnwch ar gyfer y rhannu: x⁷ ÷ x³ = x⁴."], answer: "x⁴" },
+      { type: "example", title: "Cyfrifwch 2⁻³", steps: ["Mae indecs negatif yn golygu 1 dros y pŵer positif.", "2⁻³ = 1 ÷ 2³ = 1 ÷ 8 = 0.125."], answer: "1/8 neu 0.125" },
+      { type: "callout", tone: "warning", text: "Dydy indecs negatif ddim yn gwneud yr ateb yn negatif. Rhif positif bach yw 2⁻³, nid −8." },
+      { type: "h", text: "Ffurf safonol" },
+      { type: "p", text: "Ffurf safonol yw ffordd o ysgrifennu rhifau mawr iawn neu fach iawn fel A × 10ⁿ, lle mae A o leiaf 1 ac yn llai na 10, ac n yn rhif cyfan." },
+      { type: "list", items: ["45 000 = 4.5 × 10⁴, oherwydd bod y pwynt degol yn symud 4 lle i'r chwith.", "0.0003 = 3 × 10⁻⁴, oherwydd bod y pwynt degol yn symud 4 lle i'r dde, sy'n rhoi pŵer negatif."] },
+      { type: "example", title: "(3 × 10⁴) × (2 × 10³)", steps: ["Lluoswch y rhifau: 3 × 2 = 6.", "Adiwch bwerau 10: 10⁴ × 10³ = 10⁷.", "Mae'r ateb 6 × 10⁷ eisoes mewn ffurf safonol."], answer: "6 × 10⁷" },
+      { type: "callout", tone: "tip", text: "Ar ôl cyfrifiad, gwiriwch fod y rhif cyntaf rhwng 1 a 10. Os cewch 12 × 10⁵, ysgrifennwch ef fel 1.2 × 10⁶." },
+      {
+        type: "terms",
+        items: [
+          { id: "index", term: "Indecs (pŵer)", def: "Y rhif bach uwch sy'n dangos sawl gwaith mae'r sail yn cael ei lluosi ag ef ei hun." },
+          { id: "reciprocal", term: "Cilydd", def: "1 wedi'i rannu â rhif. Cilydd 4 yw 1/4." },
+          { id: "standard-form", term: "Ffurf safonol", def: "Rhif wedi'i ysgrifennu fel A × 10ⁿ, gydag A o leiaf 1 ac yn llai na 10." },
+          { id: "base", term: "Sail", def: "Y rhif sy'n cael ei luosi ag ef ei hun mewn pŵer." },
+        ],
+      },
+    ],
+  },
+};
+
+export const straightLines: Lesson = {
+  ...base,
+  id: "math-straight-lines",
+  topicId: "math-algebra",
+  minutes: 12,
+  specRefs: refs("mathematics", BOARDS, "Algebra"),
+  quiz: ["mth-41", "mth-42", "mth-43"],
+  title: { en: "Straight-line graphs", cy: "Graffiau llinell syth" },
+  summary: {
+    en: "Gradient, y = mx + c, parallel lines, and finding the equation of a line.",
+    cy: "Graddiant, y = mx + c, llinellau paralel, a dod o hyd i hafaliad llinell.",
+  },
+  body: {
+    en: [
+      { type: "p", text: "Every straight line has an equation of the form y = mx + c. The number m is the gradient, which shows how steep the line is. The number c is the y-intercept, where the line crosses the y-axis." },
+      { type: "h", text: "Gradient" },
+      { type: "equation", text: "gradient = change in y ÷ change in x" },
+      { type: "example", title: "Gradient between (1, 2) and (5, 10)", steps: ["Change in y = 10 − 2 = 8.", "Change in x = 5 − 1 = 4.", "Gradient = 8 ÷ 4 = 2."], answer: "2" },
+      { type: "p", text: "A line that goes up from left to right has a positive gradient. A line that goes down has a negative gradient. A horizontal line has gradient 0." },
+      { type: "h", text: "Reading an equation" },
+      { type: "list", items: ["In y = 3x − 5, the gradient is 3 and the y-intercept is −5.", "In y = −2x + 7, the gradient is −2 and the y-intercept is 7.", "Rearrange first if needed. 2y = 4x + 6 becomes y = 2x + 3."] },
+      { type: "h", text: "Parallel lines" },
+      { type: "p", text: "Parallel lines have the same gradient. The line y = 2x + 1 is parallel to y = 2x − 7 and to y = 2x + 10." },
+      { type: "h", text: "Finding an equation" },
+      { type: "example", title: "A line has gradient 3 and passes through (0, 4)", steps: ["The point (0, 4) is on the y-axis, so c = 4.", "The gradient m = 3.", "The equation is y = 3x + 4."], answer: "y = 3x + 4" },
+      { type: "example", title: "A line has gradient 2 and passes through (1, 5)", steps: ["Start with y = 2x + c.", "Substitute x = 1 and y = 5: 5 = 2 + c, so c = 3."], answer: "y = 2x + 3" },
+      { type: "callout", tone: "tip", text: "To check an equation, put the coordinates of a point on the line into it. Both sides should be equal." },
+      {
+        type: "terms",
+        items: [
+          { id: "gradient", term: "Gradient", def: "A measure of how steep a line is: change in y divided by change in x." },
+          { id: "y-intercept", term: "y-intercept", def: "The point where a line crosses the y-axis." },
+          { id: "parallel-lines", term: "Parallel lines", def: "Lines with the same gradient. They never meet." },
+          { id: "coordinates", term: "Coordinates", def: "A pair of numbers (x, y) that gives the position of a point." },
+        ],
+      },
+    ],
+    cy: [
+      { type: "p", text: "Mae gan bob llinell syth hafaliad ar y ffurf y = mx + c. Y rhif m yw'r graddiant, sy'n dangos pa mor serth yw'r llinell. Y rhif c yw'r rhyngdoriad y, lle mae'r llinell yn croesi'r echelin y." },
+      { type: "h", text: "Graddiant" },
+      { type: "equation", text: "graddiant = newid yn y ÷ newid yn x" },
+      { type: "example", title: "Graddiant rhwng (1, 2) a (5, 10)", steps: ["Newid yn y = 10 − 2 = 8.", "Newid yn x = 5 − 1 = 4.", "Graddiant = 8 ÷ 4 = 2."], answer: "2" },
+      { type: "p", text: "Mae gan linell sy'n mynd i fyny o'r chwith i'r dde raddiant positif. Mae gan linell sy'n mynd i lawr raddiant negatif. Mae gan linell lorweddol raddiant 0." },
+      { type: "h", text: "Darllen hafaliad" },
+      { type: "list", items: ["Yn y = 3x − 5, y graddiant yw 3 a'r rhyngdoriad y yw −5.", "Yn y = −2x + 7, y graddiant yw −2 a'r rhyngdoriad y yw 7.", "Aildrefnwch yn gyntaf os oes angen. Mae 2y = 4x + 6 yn dod yn y = 2x + 3."] },
+      { type: "h", text: "Llinellau paralel" },
+      { type: "p", text: "Mae gan linellau paralel yr un graddiant. Mae'r llinell y = 2x + 1 yn baralel i y = 2x − 7 ac i y = 2x + 10." },
+      { type: "h", text: "Dod o hyd i hafaliad" },
+      { type: "example", title: "Mae gan linell raddiant 3 ac mae'n mynd drwy (0, 4)", steps: ["Mae'r pwynt (0, 4) ar yr echelin y, felly c = 4.", "Y graddiant m = 3.", "Yr hafaliad yw y = 3x + 4."], answer: "y = 3x + 4" },
+      { type: "example", title: "Mae gan linell raddiant 2 ac mae'n mynd drwy (1, 5)", steps: ["Dechreuwch gyda y = 2x + c.", "Amnewidiwch x = 1 ac y = 5: 5 = 2 + c, felly c = 3."], answer: "y = 2x + 3" },
+      { type: "callout", tone: "tip", text: "I wirio hafaliad, rhowch gyfesurynnau pwynt ar y llinell ynddo. Dylai'r ddwy ochr fod yn hafal." },
+      {
+        type: "terms",
+        items: [
+          { id: "gradient", term: "Graddiant", def: "Mesur o ba mor serth yw llinell: newid yn y wedi'i rannu â newid yn x." },
+          { id: "y-intercept", term: "Rhyngdoriad y", def: "Y pwynt lle mae llinell yn croesi'r echelin y." },
+          { id: "parallel-lines", term: "Llinellau paralel", def: "Llinellau â'r un graddiant. Dydyn nhw byth yn cyfarfod." },
+          { id: "coordinates", term: "Cyfesurynnau", def: "Pâr o rifau (x, y) sy'n rhoi safle pwynt." },
+        ],
+      },
+    ],
+  },
+};
+
+export const anglesPolygons: Lesson = {
+  ...base,
+  id: "math-angles-polygons",
+  topicId: "math-geometry",
+  minutes: 12,
+  specRefs: refs("mathematics", BOARDS, "Geometry and measures"),
+  quiz: ["mth-45", "mth-46", "mth-47"],
+  title: { en: "Angles and polygons", cy: "Onglau a pholygonau" },
+  summary: {
+    en: "Angle facts, parallel line angles, and the angles inside and outside polygons.",
+    cy: "Ffeithiau onglau, onglau llinellau paralel, a'r onglau y tu mewn a'r tu allan i bolygonau.",
+  },
+  body: {
+    en: [
+      { type: "h", text: "Angle facts" },
+      { type: "list", items: ["Angles on a straight line add up to 180°.", "Angles around a point add up to 360°.", "Angles in a triangle add up to 180°.", "Angles in a quadrilateral add up to 360°.", "Vertically opposite angles (where two lines cross) are equal."] },
+      { type: "h", text: "Parallel lines" },
+      { type: "p", text: "When a straight line crosses a pair of parallel lines, it makes pairs of equal or related angles." },
+      { type: "list", items: ["Alternate angles are equal (a Z shape).", "Corresponding angles are equal (an F shape).", "Co-interior angles add up to 180° (a C or U shape)."] },
+      { type: "example", title: "Two parallel lines are crossed. One angle is 65°. What is its alternate angle?", steps: ["Alternate angles are equal."], answer: "65°" },
+      { type: "h", text: "Angles in polygons" },
+      { type: "equation", text: "sum of interior angles = (n − 2) × 180°        (n = number of sides)" },
+      { type: "example", title: "Sum of interior angles of a hexagon", steps: ["A hexagon has 6 sides.", "(6 − 2) × 180 = 4 × 180 = 720."], answer: "720°" },
+      { type: "p", text: "In a regular polygon, all the sides and all the angles are equal. The exterior angles of any polygon add up to 360°, so each exterior angle of a regular polygon is 360° ÷ n." },
+      { type: "example", title: "A regular polygon has an exterior angle of 30°", steps: ["Number of sides = 360 ÷ 30 = 12.", "Each interior angle = 180 − 30 = 150°."], answer: "12 sides, interior angle 150°" },
+      { type: "callout", tone: "tip", text: "The interior and exterior angle at the same corner add up to 180°. Finding the exterior angle first is often the quickest route." },
+      {
+        type: "terms",
+        items: [
+          { id: "alternate", term: "Alternate angles", def: "Equal angles on opposite sides of a line crossing parallel lines, forming a Z shape." },
+          { id: "corresponding", term: "Corresponding angles", def: "Equal angles in matching positions at each parallel line, forming an F shape." },
+          { id: "interior-angle", term: "Interior angle", def: "An angle inside a polygon at one of its corners." },
+          { id: "regular-polygon", term: "Regular polygon", def: "A polygon with all sides equal and all angles equal." },
+        ],
+      },
+    ],
+    cy: [
+      { type: "h", text: "Ffeithiau onglau" },
+      { type: "list", items: ["Mae onglau ar linell syth yn adio i 180°.", "Mae onglau o gwmpas pwynt yn adio i 360°.", "Mae onglau mewn triongl yn adio i 180°.", "Mae onglau mewn pedrochr yn adio i 360°.", "Mae onglau croesgyferbyn (lle mae dwy linell yn croesi) yn hafal."] },
+      { type: "h", text: "Llinellau paralel" },
+      { type: "p", text: "Pan fydd llinell syth yn croesi pâr o linellau paralel, mae'n gwneud parau o onglau hafal neu gysylltiedig." },
+      { type: "list", items: ["Mae onglau halternaidd yn hafal (siâp Z).", "Mae onglau cyfatebol yn hafal (siâp F).", "Mae onglau cyd-fewnol yn adio i 180° (siâp C neu U)."] },
+      { type: "example", title: "Mae dwy linell baralel yn cael eu croesi. Un ongl yw 65°. Beth yw ei hongl halternaidd?", steps: ["Mae onglau halternaidd yn hafal."], answer: "65°" },
+      { type: "h", text: "Onglau mewn polygonau" },
+      { type: "equation", text: "swm onglau mewnol = (n − 2) × 180°        (n = nifer yr ochrau)" },
+      { type: "example", title: "Swm onglau mewnol hecsagon", steps: ["Mae gan hecsagon 6 ochr.", "(6 − 2) × 180 = 4 × 180 = 720."], answer: "720°" },
+      { type: "p", text: "Mewn polygon rheolaidd, mae'r holl ochrau a'r holl onglau yn hafal. Mae onglau allanol unrhyw bolygon yn adio i 360°, felly pob ongl allanol polygon rheolaidd yw 360° ÷ n." },
+      { type: "example", title: "Mae gan bolygon rheolaidd ongl allanol o 30°", steps: ["Nifer yr ochrau = 360 ÷ 30 = 12.", "Pob ongl fewnol = 180 − 30 = 150°."], answer: "12 ochr, ongl fewnol 150°" },
+      { type: "callout", tone: "tip", text: "Mae'r ongl fewnol a'r ongl allanol ar yr un cornel yn adio i 180°. Dod o hyd i'r ongl allanol yn gyntaf yw'r ffordd gyflymaf yn aml." },
+      {
+        type: "terms",
+        items: [
+          { id: "alternate", term: "Onglau halternaidd", def: "Onglau hafal ar ochrau cyferbyn llinell sy'n croesi llinellau paralel, gan ffurfio siâp Z." },
+          { id: "corresponding", term: "Onglau cyfatebol", def: "Onglau hafal mewn safleoedd cyfatebol ar bob llinell baralel, gan ffurfio siâp F." },
+          { id: "interior-angle", term: "Ongl fewnol", def: "Ongl y tu mewn i bolygon ar un o'i gorneli." },
+          { id: "regular-polygon", term: "Polygon rheolaidd", def: "Polygon â'i holl ochrau'n hafal a'i holl onglau'n hafal." },
+        ],
+      },
+    ],
+  },
+};
+
+export const volumeSurface: Lesson = {
+  ...base,
+  id: "math-volume-surface",
+  topicId: "math-geometry",
+  minutes: 10,
+  specRefs: refs("mathematics", BOARDS, "Geometry and measures"),
+  quiz: ["mth-49", "mth-50", "mth-51"],
+  title: { en: "Volume and surface area", cy: "Cyfaint ac arwynebedd arwyneb" },
+  summary: {
+    en: "Volume of cuboids, prisms and cylinders, and surface area of cuboids.",
+    cy: "Cyfaint ciwbiodau, prismau a silindrau, ac arwynebedd arwyneb ciwbiodau.",
+  },
+  body: {
+    en: [
+      { type: "p", text: "Volume is the amount of space inside a 3D shape. It is measured in cubic units such as cm³ or m³. Surface area is the total area of all the faces, in square units." },
+      { type: "h", text: "Volume" },
+      { type: "list", items: ["Cuboid: length × width × height.", "Prism: area of cross-section × length.", "Cylinder: π × r² × h."] },
+      { type: "example", title: "Cuboid 3 cm by 4 cm by 5 cm", steps: ["Volume = 3 × 4 × 5 = 60."], answer: "60 cm³" },
+      { type: "example", title: "Cylinder with radius 3 cm and height 10 cm", steps: ["Volume = π × 3² × 10 = 90π.", "90π = 282.7 (1 decimal place)."], answer: "282.7 cm³" },
+      { type: "p", text: "A prism is a solid with the same cross-section all the way along. A triangular prism has a triangle for its cross-section, so find the area of that triangle first and multiply by the length." },
+      { type: "h", text: "Surface area" },
+      { type: "p", text: "Add up the area of every face. A cuboid has 6 faces in 3 matching pairs." },
+      { type: "example", title: "Cube with side 5 cm", steps: ["Each face is 5 × 5 = 25 cm².", "A cube has 6 faces: 6 × 25 = 150."], answer: "150 cm²" },
+      { type: "callout", tone: "warning", text: "Keep the units in mind. Volume is cubed (cm³) and area is squared (cm²). Mixed units, such as metres and centimetres, must be converted first." },
+      {
+        type: "terms",
+        items: [
+          { id: "volume", term: "Volume", def: "The amount of space inside a 3D shape." },
+          { id: "surface-area", term: "Surface area", def: "The total area of all the faces of a 3D shape." },
+          { id: "prism", term: "Prism", def: "A solid with the same cross-section along its whole length." },
+          { id: "cross-section", term: "Cross-section", def: "The shape you see when you cut through a solid." },
+        ],
+      },
+    ],
+    cy: [
+      { type: "p", text: "Cyfaint yw faint o le sydd y tu mewn i siâp 3D. Caiff ei fesur mewn unedau ciwbig fel cm³ neu m³. Arwynebedd arwyneb yw cyfanswm arwynebedd pob wyneb, mewn unedau sgwâr." },
+      { type: "h", text: "Cyfaint" },
+      { type: "list", items: ["Ciwboid: hyd × lled × uchder.", "Prism: arwynebedd trawstoriad × hyd.", "Silindr: π × r² × h."] },
+      { type: "example", title: "Ciwboid 3 cm wrth 4 cm wrth 5 cm", steps: ["Cyfaint = 3 × 4 × 5 = 60."], answer: "60 cm³" },
+      { type: "example", title: "Silindr â radiws 3 cm ac uchder 10 cm", steps: ["Cyfaint = π × 3² × 10 = 90π.", "90π = 282.7 (1 lle degol)."], answer: "282.7 cm³" },
+      { type: "p", text: "Solid â'r un trawstoriad ar hyd ei hyd yw prism. Mae gan brism triongl driongl fel ei drawstoriad, felly dewch o hyd i arwynebedd y triongl hwnnw yn gyntaf a lluoswch â'r hyd." },
+      { type: "h", text: "Arwynebedd arwyneb" },
+      { type: "p", text: "Adiwch arwynebedd pob wyneb. Mae gan giwboid 6 wyneb mewn 3 pâr cyfatebol." },
+      { type: "example", title: "Ciwb ag ochr 5 cm", steps: ["Mae pob wyneb yn 5 × 5 = 25 cm².", "Mae gan giwb 6 wyneb: 6 × 25 = 150."], answer: "150 cm²" },
+      { type: "callout", tone: "warning", text: "Cofiwch yr unedau. Mae cyfaint wedi'i giwbio (cm³) ac arwynebedd wedi'i sgwario (cm²). Rhaid trosi unedau cymysg, fel metrau a chentimetrau, yn gyntaf." },
+      {
+        type: "terms",
+        items: [
+          { id: "volume", term: "Cyfaint", def: "Faint o le sydd y tu mewn i siâp 3D." },
+          { id: "surface-area", term: "Arwynebedd arwyneb", def: "Cyfanswm arwynebedd holl wynebau siâp 3D." },
+          { id: "prism", term: "Prism", def: "Solid â'r un trawstoriad ar hyd ei hyd cyfan." },
+          { id: "cross-section", term: "Trawstoriad", def: "Y siâp rydych chi'n ei weld pan fyddwch chi'n torri drwy solid." },
+        ],
+      },
+    ],
+  },
+};
+
+export const compoundMeasures: Lesson = {
+  ...base,
+  id: "math-compound-measures",
+  topicId: "math-ratio",
+  minutes: 10,
+  specRefs: refs("mathematics", BOARDS, "Ratio, proportion and rates of change"),
+  quiz: ["mth-53", "mth-54", "mth-55"],
+  title: { en: "Speed, density and compound measures", cy: "Buanedd, dwysedd a mesurau cyfansawdd" },
+  summary: {
+    en: "Using speed, distance and time, and density, mass and volume, including unit conversions.",
+    cy: "Defnyddio buanedd, pellter ac amser, a dwysedd, màs a chyfaint, gan gynnwys trosi unedau.",
+  },
+  body: {
+    en: [
+      { type: "p", text: "A compound measure combines two other measures, such as distance and time. Speed is distance per unit of time. Density is mass per unit of volume." },
+      { type: "h", text: "Speed, distance and time" },
+      { type: "equation", text: "speed = distance ÷ time        distance = speed × time        time = distance ÷ speed" },
+      { type: "example", title: "150 km in 2.5 hours", steps: ["Speed = 150 ÷ 2.5 = 60."], answer: "60 km/h" },
+      { type: "example", title: "Travelling at 12 m/s for 40 s", steps: ["Distance = 12 × 40 = 480."], answer: "480 m" },
+      { type: "callout", tone: "warning", text: "Time in minutes needs care. 1 hour 30 minutes is 1.5 hours, not 1.30 hours." },
+      { type: "h", text: "Density" },
+      { type: "equation", text: "density = mass ÷ volume        mass = density × volume" },
+      { type: "example", title: "540 g of aluminium has a volume of 200 cm³", steps: ["Density = 540 ÷ 200 = 2.7."], answer: "2.7 g/cm³" },
+      { type: "h", text: "Converting units" },
+      { type: "p", text: "To change km/h to m/s, multiply by 1000 to get metres and divide by 3600 to get seconds. That means dividing by 3.6." },
+      { type: "example", title: "72 km/h in m/s", steps: ["72 ÷ 3.6 = 20."], answer: "20 m/s" },
+      { type: "callout", tone: "tip", text: "Use a formula triangle if you find rearranging hard. Cover the quantity you want and the triangle shows what to do with the other two." },
+      {
+        type: "terms",
+        items: [
+          { id: "speed", term: "Speed", def: "Distance travelled per unit of time." },
+          { id: "density", term: "Density", def: "Mass per unit of volume." },
+          { id: "compound-measure", term: "Compound measure", def: "A measure made by combining two other measures, such as speed or density." },
+          { id: "conversion", term: "Unit conversion", def: "Changing a measurement from one unit to another." },
+        ],
+      },
+    ],
+    cy: [
+      { type: "p", text: "Mae mesur cyfansawdd yn cyfuno dau fesur arall, fel pellter ac amser. Buanedd yw pellter fesul uned o amser. Dwysedd yw màs fesul uned o gyfaint." },
+      { type: "h", text: "Buanedd, pellter ac amser" },
+      { type: "equation", text: "buanedd = pellter ÷ amser        pellter = buanedd × amser        amser = pellter ÷ buanedd" },
+      { type: "example", title: "150 km mewn 2.5 awr", steps: ["Buanedd = 150 ÷ 2.5 = 60."], answer: "60 km/awr" },
+      { type: "example", title: "Teithio ar 12 m/s am 40 s", steps: ["Pellter = 12 × 40 = 480."], answer: "480 m" },
+      { type: "callout", tone: "warning", text: "Mae angen gofal gydag amser mewn munudau. Mae 1 awr 30 munud yn 1.5 awr, nid 1.30 awr." },
+      { type: "h", text: "Dwysedd" },
+      { type: "equation", text: "dwysedd = màs ÷ cyfaint        màs = dwysedd × cyfaint" },
+      { type: "example", title: "Mae gan 540 g o alwminiwm gyfaint o 200 cm³", steps: ["Dwysedd = 540 ÷ 200 = 2.7."], answer: "2.7 g/cm³" },
+      { type: "h", text: "Trosi unedau" },
+      { type: "p", text: "I newid km/awr i m/s, lluoswch â 1000 i gael metrau a rhannwch â 3600 i gael eiliadau. Mae hynny'n golygu rhannu â 3.6." },
+      { type: "example", title: "72 km/awr mewn m/s", steps: ["72 ÷ 3.6 = 20."], answer: "20 m/s" },
+      { type: "callout", tone: "tip", text: "Defnyddiwch driongl fformiwla os ydych chi'n cael aildrefnu'n anodd. Gorchuddiwch y maint rydych chi ei eisiau ac mae'r triongl yn dangos beth i'w wneud â'r ddau arall." },
+      {
+        type: "terms",
+        items: [
+          { id: "speed", term: "Buanedd", def: "Y pellter a deithir fesul uned o amser." },
+          { id: "density", term: "Dwysedd", def: "Màs fesul uned o gyfaint." },
+          { id: "compound-measure", term: "Mesur cyfansawdd", def: "Mesur a wneir drwy gyfuno dau fesur arall, fel buanedd neu ddwysedd." },
+          { id: "conversion", term: "Trosi unedau", def: "Newid mesuriad o un uned i un arall." },
+        ],
+      },
+    ],
+  },
+};
