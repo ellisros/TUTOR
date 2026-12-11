@@ -1,9 +1,23 @@
 import type { Assessment, Topic } from "@/lib/content/types";
 import { animalPlantCells, eukaryotesProkaryotes, microscopy } from "./lessons-cell-structure";
 import { activeTransport, diffusion, osmosis } from "./lessons-transport";
+import { mitosis, stemCells } from "./lessons-cell-division";
+import { culturingMicroorganisms, specialisation } from "./lessons-specialisation-culture";
 import { cellBiologyQuestions } from "./questions-cell-biology";
+import { cellBiologyQuestions2 } from "./questions-cell-biology-2";
 
-export const biologyLessons = [eukaryotesProkaryotes, animalPlantCells, microscopy, diffusion, osmosis, activeTransport];
+export const biologyLessons = [
+  eukaryotesProkaryotes,
+  animalPlantCells,
+  microscopy,
+  diffusion,
+  osmosis,
+  activeTransport,
+  specialisation,
+  culturingMicroorganisms,
+  mitosis,
+  stemCells,
+];
 
 export const biologyTopics: Topic[] = [
   {
@@ -12,12 +26,7 @@ export const biologyTopics: Topic[] = [
     title: { en: "Cell biology", cy: "Bioleg celloedd" },
     specNote: "AQA 4.1",
     lessons: biologyLessons.map((l) => l.id),
-    planned: [
-      { en: "Cell specialisation and differentiation", cy: "Arbenigo a gwahaniaethu celloedd" },
-      { en: "Culturing microorganisms", cy: "Meithrin micro-organebau" },
-      { en: "Chromosomes, mitosis and the cell cycle", cy: "Cromosomau, mitosis a'r gylchred gell" },
-      { en: "Stem cells", cy: "Bôn-gelloedd" },
-    ],
+    planned: [],
   },
   {
     id: "bio-organisation",
@@ -72,17 +81,41 @@ export const biologyAssessments: Assessment[] = [
     minutes: 20,
   },
   {
+    id: "bio-specialisation-culture-test",
+    kind: "topic",
+    subjectId: "biology",
+    title: { en: "Specialised cells and culturing microorganisms", cy: "Celloedd arbenigol a meithrin micro-organebau" },
+    description: {
+      en: "Differentiation, how specialised cells suit their jobs, aseptic technique and the antibiotic required practical.",
+      cy: "Gwahaniaethu, sut mae celloedd arbenigol yn gweddu i'w swyddi, techneg aseptig a'r arbrawf gwrthfiotigau gofynnol.",
+    },
+    questionIds: ids(25, 34),
+    minutes: 20,
+  },
+  {
+    id: "bio-cell-division-test",
+    kind: "topic",
+    subjectId: "biology",
+    title: { en: "Cell division and stem cells", cy: "Rhaniad celloedd a bôn-gelloedd" },
+    description: {
+      en: "Chromosomes, the cell cycle, mitosis and stem cells.",
+      cy: "Cromosomau, cylchred y gell, mitosis a bôn-gelloedd.",
+    },
+    questionIds: ids(35, 44),
+    minutes: 20,
+  },
+  {
     id: "bio-cell-biology-unit",
     kind: "unit",
     subjectId: "biology",
     title: { en: "Cell biology unit assessment", cy: "Asesiad uned bioleg celloedd" },
     description: {
-      en: "Every cell biology question written so far. Cell division questions will be added when those lessons are written.",
-      cy: "Pob cwestiwn bioleg celloedd sydd wedi'i ysgrifennu hyd yma. Bydd cwestiynau ar gellraniad yn cael eu hychwanegu pan fydd y gwersi hynny wedi'u hysgrifennu.",
+      en: "Every cell biology question written so far, across all of AQA 4.1.",
+      cy: "Pob cwestiwn bioleg celloedd sydd wedi'i ysgrifennu hyd yma, ar draws AQA 4.1 i gyd.",
     },
-    questionIds: ids(1, 24),
-    minutes: 40,
+    questionIds: ids(1, 44),
+    minutes: 60,
   },
 ];
 
-export { cellBiologyQuestions as biologyQuestions };
+export const biologyQuestions = [...cellBiologyQuestions, ...cellBiologyQuestions2];
