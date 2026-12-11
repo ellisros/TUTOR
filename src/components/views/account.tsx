@@ -38,7 +38,7 @@ export function AccountView() {
           <p className="font-semibold">{fmt(t.account.signedInAs, { email })}</p>
           {status === "synced" && <p className="chip bg-good-soft text-good">{t.account.synced}</p>}
           {status === "syncing" && <p className="text-ink-soft">{t.common.loading}</p>}
-          {status === "error" && <p className="rounded-2xl bg-bad-soft px-4 py-3 text-bad">{t.account.syncError}</p>}
+          {status === "error" && <p className="rounded-lg bg-bad-soft px-4 py-3 text-bad">{t.account.syncError}</p>}
           <button type="button" className="btn btn-ghost" onClick={signOut}>
             {t.common.signOut}
           </button>
@@ -47,7 +47,7 @@ export function AccountView() {
 
       {configured && !email && (
         <>
-          <p className="mb-4 rounded-2xl border border-dashed border-line px-4 py-3 text-sm text-ink-soft">{t.account.localOnly}</p>
+          <p className="mb-4 rounded-lg border border-dashed border-line px-4 py-3 text-sm text-ink-soft">{t.account.localOnly}</p>
           <form onSubmit={sendLink} className="card space-y-4 p-6">
             <label className="block">
               <span className="mb-1.5 block font-semibold">{t.account.email}</span>
@@ -57,8 +57,8 @@ export function AccountView() {
               {state === "sending" ? t.common.loading : t.account.sendLink}
             </button>
             <div aria-live="polite">
-              {state === "sent" && <p className="rounded-2xl bg-good-soft px-4 py-3 text-good">{t.account.linkSent}</p>}
-              {state === "error" && <p className="rounded-2xl bg-bad-soft px-4 py-3 text-bad">{t.account.error}</p>}
+              {state === "sent" && <p className="rounded-lg bg-good-soft px-4 py-3 text-good">{t.account.linkSent}</p>}
+              {state === "error" && <p className="rounded-lg bg-bad-soft px-4 py-3 text-bad">{t.account.error}</p>}
             </div>
           </form>
         </>

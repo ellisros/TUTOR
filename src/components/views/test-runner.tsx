@@ -90,14 +90,14 @@ export function TestRunner({ testId }: { testId: string }) {
         {back}
         <div className="card mt-4 p-6 sm:p-8">
           <p className="eyebrow">{t.tests.kind[test.kind]}</p>
-          <h1 className="mt-1 text-3xl font-extrabold">{test.title[locale]}</h1>
+          <h1 className="mt-1 text-3xl">{test.title[locale]}</h1>
           <p className="mt-2 text-ink-soft">{test.description[locale]}</p>
           <p className="mt-4 text-sm font-semibold text-ink-soft">
             {fmt(t.tests.questions, { n: qs.length })} · {fmt(t.tests.totalMarks, { n: max })}
           </p>
           <div role="radiogroup" className="mt-6 grid gap-3 sm:grid-cols-2">
             {[true, false].map((value) => (
-              <label key={String(value)} className={`flex cursor-pointer items-center gap-3 rounded-2xl border-2 p-4 ${timed === value ? "border-brand bg-brand-soft" : "border-line"}`}>
+              <label key={String(value)} className={`flex cursor-pointer items-center gap-3 rounded-lg border-2 p-4 ${timed === value ? "border-brand bg-brand-soft" : "border-line"}`}>
                 <input type="radio" name="mode" checked={timed === value} onChange={() => setTimed(value)} className="size-5 accent-[var(--color-brand)]" />
                 <span>
                   <span className="block font-bold">{value ? t.tests.timed : t.tests.untimed}</span>
@@ -145,7 +145,7 @@ export function TestRunner({ testId }: { testId: string }) {
               onClick={() => setCurrent(i)}
               aria-current={i === current ? "step" : undefined}
               aria-label={fmt(t.tests.questionOf, { n: i + 1, total: qs.length })}
-              className={`size-9 rounded-xl text-sm font-bold transition ${
+              className={`size-9 rounded-lg text-sm font-bold transition ${
                 i === current ? "bg-ink text-white" : isAnswered(x, answers[x.id]) && x.kind !== "order" ? "bg-brand-soft text-brand-strong" : "bg-surface ring-1 ring-line"
               }`}
             >
@@ -179,8 +179,8 @@ export function TestRunner({ testId }: { testId: string }) {
   if (phase === "marking") {
     return (
       <div className="mx-auto max-w-3xl space-y-6">
-        {timeUp && <p className="rounded-2xl bg-sun-soft px-4 py-3 font-semibold">{t.tests.timeUp}</p>}
-        <h1 className="text-3xl font-extrabold">{t.tests.selfMarked}</h1>
+        {timeUp && <p className="rounded-lg bg-sun-soft px-4 py-3 font-semibold">{t.tests.timeUp}</p>}
+        <h1 className="text-3xl">{t.tests.selfMarked}</h1>
         <p className="text-ink-soft">{t.tests.selfMark}</p>
         {qs.map((q, i) =>
           q.kind === "written" ? (
@@ -209,7 +209,7 @@ export function TestRunner({ testId }: { testId: string }) {
   return (
     <div className="mx-auto max-w-3xl space-y-6">
       {back}
-      {timeUp && !hasWritten && <p className="rounded-2xl bg-sun-soft px-4 py-3 font-semibold">{t.tests.timeUp}</p>}
+      {timeUp && !hasWritten && <p className="rounded-lg bg-sun-soft px-4 py-3 font-semibold">{t.tests.timeUp}</p>}
       <section className="card pop-in overflow-hidden">
         <div className="flex flex-wrap items-center gap-6 p-6 sm:p-8">
           <div
@@ -217,11 +217,11 @@ export function TestRunner({ testId }: { testId: string }) {
             style={{ background: `conic-gradient(var(--color-brand) ${pct * 3.6}deg, var(--color-paper) 0)` }}
             aria-hidden
           >
-            <span className="flex size-22 items-center justify-center rounded-full bg-surface font-display text-3xl font-extrabold">{pct}%</span>
+            <span className="flex size-22 items-center justify-center rounded-full bg-surface font-sans text-3xl font-bold">{pct}%</span>
           </div>
           <div>
             <p className="eyebrow">{t.tests.results}</p>
-            <h1 className="text-3xl font-extrabold">{test.title[locale]}</h1>
+            <h1 className="text-3xl">{test.title[locale]}</h1>
             <p className="mt-1 text-lg text-ink-soft">{fmt(t.tests.scoreLine, { score, max })}</p>
           </div>
         </div>

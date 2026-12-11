@@ -2,36 +2,42 @@
 
 @theme {
   --font-sans: var(--font-body), system-ui, sans-serif;
-  --font-display: var(--font-heading), var(--font-body), system-ui, sans-serif;
+  --font-display: var(--font-heading), Georgia, serif;
 
-  --color-paper: #f7f4ee;
+  /* Squared paper, navy ink, biro blue, highlighter and red pen. */
+  --color-paper: #f3f5fb;
   --color-surface: #ffffff;
-  --color-ink: #1d1b18;
-  --color-ink-soft: #5b564e;
-  --color-line: #e4ded3;
+  --color-ink: #14183a;
+  --color-ink-soft: #4a5075;
+  --color-line: #c7cfe6;
+  --color-grid: #e8ecf6;
 
-  --color-brand: #0f5c4d;
-  --color-brand-strong: #0a4237;
-  --color-brand-soft: #dcefe8;
-  --color-accent: #c85a22;
-  --color-accent-soft: #fce7da;
-  --color-sun: #f2c14e;
-  --color-sun-soft: #fdf3d6;
-  --color-good: #1f7a4d;
-  --color-good-soft: #dff2e7;
-  --color-bad: #b4372f;
-  --color-bad-soft: #f9e0dd;
+  --color-brand: #2438d9;
+  --color-brand-strong: #1a2aa8;
+  --color-brand-soft: #e1e6fb;
+  --color-accent: #d62839;
+  --color-accent-soft: #fde4e7;
+  --color-sun: #ffe14d;
+  --color-sun-soft: #fff3b0;
+  --color-good: #12805c;
+  --color-good-soft: #dcf3ea;
+  --color-bad: #c21f30;
+  --color-bad-soft: #fde4e7;
 
-  --radius-card: 1.25rem;
-  --shadow-card: 0 1px 0 rgb(29 27 24 / 0.04), 0 8px 24px -12px rgb(29 27 24 / 0.18);
-  --shadow-lift: 0 2px 0 rgb(29 27 24 / 0.08), 0 18px 40px -18px rgb(29 27 24 / 0.35);
+  --radius-card: 0.625rem;
+  --shadow-card: 0 1px 0 rgb(20 24 58 / 0.08);
+  --shadow-lift: 0 2px 0 rgb(20 24 58 / 0.14);
 }
 
 @layer base {
   html {
-    background: var(--color-paper);
+    background-color: var(--color-paper);
+    background-image: linear-gradient(var(--color-grid) 1px, transparent 1px), linear-gradient(90deg, var(--color-grid) 1px, transparent 1px);
+    background-size: 28px 28px;
     color: var(--color-ink);
     -webkit-text-size-adjust: 100%;
+    /* The heading face has one weight; never fake a bold. */
+    font-synthesis-weight: none;
   }
   body {
     font-family: var(--font-sans);
@@ -42,7 +48,7 @@
   h2,
   h3 {
     font-family: var(--font-display);
-    letter-spacing: -0.02em;
+    letter-spacing: -0.01em;
     line-height: 1.15;
     text-wrap: balance;
   }
@@ -50,9 +56,9 @@
     text-wrap: pretty;
   }
   :focus-visible {
-    outline: 3px solid var(--color-accent);
+    outline: 3px solid var(--color-brand);
     outline-offset: 2px;
-    border-radius: 6px;
+    border-radius: 4px;
   }
   ::selection {
     background: var(--color-sun);
@@ -62,7 +68,7 @@
 @layer components {
   .card {
     background: var(--color-surface);
-    border: 1px solid var(--color-line);
+    border: 1.5px solid var(--color-line);
     border-radius: var(--radius-card);
     box-shadow: var(--shadow-card);
   }
@@ -71,15 +77,15 @@
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
-    border-radius: 999px;
+    border-radius: 0.5rem;
     padding: 0.65rem 1.25rem;
-    font-weight: 600;
+    font-weight: 700;
     line-height: 1.2;
-    transition: transform 120ms ease, background-color 150ms ease, box-shadow 150ms ease;
+    transition: transform 120ms ease, background-color 150ms ease;
     cursor: pointer;
   }
   .btn:active {
-    transform: translateY(1px) scale(0.98);
+    transform: translateY(2px);
   }
   .btn:disabled {
     opacity: 0.5;
@@ -93,28 +99,30 @@
   .btn-primary:hover {
     background: var(--color-brand-strong);
   }
+  .btn-primary:active {
+    box-shadow: 0 1px 0 var(--color-brand-strong);
+  }
   .btn-ghost {
-    background: transparent;
-    border: 1.5px solid var(--color-line);
+    background: var(--color-surface);
+    border: 1.5px solid var(--color-ink);
     color: var(--color-ink);
   }
   .btn-ghost:hover {
-    background: var(--color-surface);
-    border-color: var(--color-ink-soft);
+    background: var(--color-sun-soft);
   }
   .chip {
     display: inline-flex;
     align-items: center;
     gap: 0.35rem;
-    border-radius: 999px;
-    padding: 0.15rem 0.65rem;
+    border-radius: 0.3rem;
+    padding: 0.15rem 0.55rem;
     font-size: 0.8125rem;
-    font-weight: 600;
+    font-weight: 700;
   }
   .field {
     width: 100%;
-    border-radius: 0.85rem;
-    border: 1.5px solid var(--color-line);
+    border-radius: 0.5rem;
+    border: 1.5px solid var(--color-ink-soft);
     background: var(--color-surface);
     padding: 0.7rem 0.9rem;
   }
@@ -123,12 +131,18 @@
     border-color: var(--color-brand);
     box-shadow: 0 0 0 3px var(--color-brand-soft);
   }
+  /* A plain small label that names a block. */
   .eyebrow {
-    font-size: 0.8125rem;
+    font-size: 0.875rem;
     font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
     color: var(--color-ink-soft);
+  }
+  /* Highlighter pen: marks where you are. */
+  .marker {
+    background: linear-gradient(transparent 38%, var(--color-sun) 38%, var(--color-sun) 92%, transparent 92%);
+  }
+  .marker-block {
+    background: var(--color-sun);
   }
 }
 

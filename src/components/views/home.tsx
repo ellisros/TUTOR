@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight, BookIcon, CardsIcon, TestIcon } from "@/components/icons";
+import { ArrowRight } from "@/components/icons";
 import { assessmentById, lessonById, topics } from "@/lib/content";
 import { qualificationById, subjectById } from "@/lib/content/catalogue";
 import { boardName, qualificationTitle } from "@/lib/content/labels";
@@ -23,16 +23,10 @@ export function HomeView() {
   const next = lessonIds.map((id) => lessonById.get(id)!).find((l) => !p.lessons[l.id]?.completedAt);
   const due = allDueDeck(p, locale, t.flashcards.reviewDue).cards.length;
 
-  const stats = [
-    { label: t.home.lessonsDone, value: `${done}/${lessonIds.length}`, Icon: BookIcon, tone: "bg-brand-soft text-brand-strong" },
-    { label: t.home.cardsDue, value: due, Icon: CardsIcon, tone: "bg-sun-soft text-ink" },
-    { label: t.home.testsTaken, value: p.attempts.length, Icon: TestIcon, tone: "bg-accent-soft text-accent" },
-  ];
-
   return (
-    <div className="space-y-8">
+    <div className="space-y-10">
       <header>
-        <h1 className="text-3xl font-extrabold sm:text-5xl">{t.home.title}</h1>
+        <h1 className="text-4xl sm:text-6xl">{t.home.title}</h1>
         <p className="mt-3 max-w-xl text-lg text-ink-soft">{chosen.length ? t.home.subtitle : t.home.subtitleNoSubjects}</p>
         {!chosen.length && (
           <Link href={`${base}/subjects`} className="btn btn-primary mt-5">
@@ -41,47 +35,59 @@ export function HomeView() {
         )}
       </header>
 
-      <section className="grid grid-cols-3 gap-3 sm:gap-4">
-        {stats.map(({ label, value, Icon, tone }) => (
-          <div key={label} className="card p-4 sm:p-5">
-            <span className={`inline-flex size-9 items-center justify-center rounded-xl ${tone}`}>
-              <Icon />
-            </span>
-            <p className="mt-3 font-display text-2xl font-extrabold sm:text-3xl">{value}</p>
-            <p className="text-sm leading-snug text-ink-soft">{label}</p>
-          </div>
-        ))}
+      {/* The next lesson is set out like the head of an exam paper. */}
+      <section className="overflow-hidden rounded-[0.625rem] border-2 border-ink bg-surface">
+        <p className="border-b-2 border-ink bg-sun px-5 py-2 text-sm font-bold sm:px-7">{t.home.continueTitle}</p>
+        {next ? (
+          <>
+            <div className="px-5 pb-5 pt-6 sm:px-7">
+              <h2 className="text-3xl sm:text-4xl">{next.title[locale]}</h2>
+              <p className="mt-3 max-w-prose text-ink-soft">{next.summary[locale]}</p>
+            </div>
+            <dl className="grid grid-cols-2 border-y-2 border-ink text-sm sm:grid-cols-[1.4fr_1fr_1.4fr]">
+              <div className="border-r-2 border-ink px-5 py-3 sm:px-7">
+                <dt className="text-ink-soft">{t.home.fieldSubject}</dt>
+                <dd className="font-bold">{subjectById.get(next.subjectId)!.name[locale]}</dd>
+              </div>
+              <div className="px-5 py-3 sm:border-r-2 sm:border-ink">
+                <dt className="text-ink-soft">{t.home.fieldTime}</dt>
+                <dd className="font-bold">{fmt(t.learn.readTime, { n: next.minutes })}</dd>
+              </div>
+              <div className="col-span-2 border-t-2 border-ink px-5 py-3 sm:col-span-1 sm:border-t-0 sm:px-7">
+                <dt className="text-ink-soft">{t.home.fieldTopic}</dt>
+                <dd className="font-bold">{topics.find((tp) => tp.lessons.includes(next.id))?.title[locale]}</dd>
+              </div>
+            </dl>
+            <div className="px-5 py-5 sm:px-7">
+              <Link href={`${base}/learn/${next.id}`} className="btn btn-primary">
+                {t.common.start} <ArrowRight />
+              </Link>
+            </div>
+          </>
+        ) : (
+          <p className="px-5 py-6 text-ink-soft sm:px-7">{t.home.continueNone}</p>
+        )}
       </section>
 
-      <section className="grid gap-4 md:grid-cols-[1.4fr_1fr]">
-        <div className="card relative overflow-hidden p-6 sm:p-7">
-          <p className="eyebrow">{t.home.continueTitle}</p>
-          {next ? (
-            <>
-              <h2 className="mt-2 text-2xl font-bold">{next.title[locale]}</h2>
-              <p className="mt-2 text-ink-soft">{next.summary[locale]}</p>
-              <div className="mt-5 flex flex-wrap items-center gap-3">
-                <Link href={`${base}/learn/${next.id}`} className="btn btn-primary">
-                  {t.common.start} <ArrowRight />
-                </Link>
-                <span className="text-sm text-ink-soft">
-                  {subjectById.get(next.subjectId)!.name[locale]} · {fmt(t.learn.readTime, { n: next.minutes })}
-                </span>
-              </div>
-            </>
-          ) : (
-            <p className="mt-2 text-ink-soft">{t.home.continueNone}</p>
-          )}
-          <div aria-hidden className="pointer-events-none absolute -right-10 -top-10 size-40 rounded-full bg-brand-soft/70" />
+      {/* One ruled strip instead of three separate cards. */}
+      <section aria-label={t.nav.progress} className="grid grid-cols-3 overflow-hidden rounded-[0.625rem] border-[1.5px] border-ink bg-surface">
+        <div className="p-4 sm:p-5">
+          <p className="font-sans text-4xl font-bold sm:text-5xl">
+            {done}
+            <span className="text-2xl text-ink-soft">/{lessonIds.length}</span>
+          </p>
+          <p className="mt-1 text-sm leading-snug text-ink-soft">{t.home.lessonsDone}</p>
         </div>
-
-        <div className="card flex flex-col p-6 sm:p-7">
-          <p className="eyebrow">{t.home.cardsDue}</p>
-          <p className="mt-2 font-display text-5xl font-extrabold">{due}</p>
-          <p className="mt-1 text-ink-soft">{due ? fmt(t.flashcards.due, { n: due }) : t.home.nothingDue}</p>
-          <Link href={`${base}/flashcards/${due ? "due" : ""}`} className={`btn mt-auto self-start ${due ? "btn-primary" : "btn-ghost"} mt-5`}>
+        <div className="border-x-[1.5px] border-ink p-4 sm:p-5">
+          <p className={`font-sans text-4xl font-bold sm:text-5xl ${due ? "text-accent" : ""}`}>{due}</p>
+          <p className="mt-1 text-sm leading-snug text-ink-soft">{t.home.cardsDue}</p>
+          <Link href={`${base}/flashcards/${due ? "due" : ""}`} className="mt-2 inline-block text-sm font-bold text-brand underline underline-offset-4">
             {due ? t.home.studyDue : t.nav.flashcards}
           </Link>
+        </div>
+        <div className="p-4 sm:p-5">
+          <p className="font-sans text-4xl font-bold sm:text-5xl">{p.attempts.length}</p>
+          <p className="mt-1 text-sm leading-snug text-ink-soft">{t.home.testsTaken}</p>
         </div>
       </section>
 
@@ -91,7 +97,7 @@ export function HomeView() {
           {chosen.length ? (
             <ul className="mt-4 space-y-2">
               {chosen.map((q) => (
-                <li key={q.id} className="flex items-center justify-between gap-3 rounded-2xl bg-paper px-4 py-3">
+                <li key={q.id} className="flex items-center justify-between gap-3 rounded-lg bg-paper px-4 py-3">
                   <span className="font-semibold">{qualificationTitle(q, locale, t)}</span>
                   <span className="chip bg-surface text-ink-soft">{boardName(q, locale)}</span>
                 </li>
@@ -112,7 +118,7 @@ export function HomeView() {
               {p.attempts.slice(0, 4).map((a) => {
                 const pct = Math.round((a.score / a.max) * 100);
                 return (
-                  <li key={a.id} className="flex items-center justify-between gap-3 rounded-2xl bg-paper px-4 py-3">
+                  <li key={a.id} className="flex items-center justify-between gap-3 rounded-lg bg-paper px-4 py-3">
                     <span className="font-semibold">{assessmentById.get(a.assessmentId)?.title[locale] ?? a.assessmentId}</span>
                     <span className={`chip ${pct >= 70 ? "bg-good-soft text-good" : pct >= 40 ? "bg-sun-soft text-ink" : "bg-bad-soft text-bad"}`}>
                       {pct}%

@@ -60,7 +60,7 @@ export function FlashcardsView() {
         <Link href={`${base}/due`} className="card flex items-center justify-between gap-4 border-accent bg-accent-soft/60 p-5 transition hover:shadow-lift">
           <span>
             <span className="eyebrow block text-accent">{t.flashcards.reviewDue}</span>
-            <span className="font-display text-2xl font-extrabold">{fmt(t.flashcards.cards, { n: due })}</span>
+            <span className="font-sans text-2xl font-bold">{fmt(t.flashcards.cards, { n: due })}</span>
           </span>
           <span className="btn btn-primary">{t.flashcards.study}</span>
         </Link>

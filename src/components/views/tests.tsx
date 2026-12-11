@@ -19,7 +19,7 @@ export function TestsView() {
   return (
     <div className="space-y-10">
       <PageHeader title={t.tests.title} intro={t.tests.intro} />
-      <p className="rounded-2xl border border-dashed border-line px-4 py-3 text-sm text-ink-soft">{t.tests.practiceNotice}</p>
+      <p className="rounded-lg border border-dashed border-line px-4 py-3 text-sm text-ink-soft">{t.tests.practiceNotice}</p>
 
       {KINDS.map((kind) => {
         const list = assessments.filter((a) => a.kind === kind);

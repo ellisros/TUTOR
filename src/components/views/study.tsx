@@ -80,7 +80,7 @@ function Session({ deck }: { deck: StudyDeck }) {
         <Link href={back} className="inline-flex items-center gap-1 text-sm text-ink-soft hover:text-ink">
           <ArrowLeft className="size-4" /> {t.nav.flashcards}
         </Link>
-        <h1 className="mt-1 text-2xl font-extrabold sm:text-3xl">{deck.title}</h1>
+        <h1 className="mt-1 text-2xl sm:text-3xl">{deck.title}</h1>
       </div>
       {deck.kind === "user" && deck.id !== "due" && (
         <button
@@ -121,7 +121,7 @@ function Session({ deck }: { deck: StudyDeck }) {
           <span className="mx-auto flex size-16 items-center justify-center rounded-full bg-good text-white">
             <CheckIcon className="size-8" />
           </span>
-          <h2 className="mt-4 text-3xl font-extrabold">{t.flashcards.sessionDone}</h2>
+          <h2 className="mt-4 text-3xl">{t.flashcards.sessionDone}</h2>
           <p className="mt-2 text-lg text-ink-soft">{fmt(t.flashcards.sessionSummary, tally)}</p>
           <div className="mt-6 flex justify-center gap-3">
             <Link href={back} className="btn btn-ghost">
@@ -166,7 +166,7 @@ function Session({ deck }: { deck: StudyDeck }) {
       >
         <div className={`flip-inner h-72 sm:h-80 ${flipped ? "is-flipped" : ""}`}>
           <div className="flip-face card flex flex-col items-center justify-center p-8 text-center shadow-lift">
-            <p className="font-display text-3xl font-extrabold sm:text-4xl">{card.front}</p>
+            <p className="font-sans text-3xl font-bold sm:text-4xl">{card.front}</p>
             <p className="mt-6 text-sm text-ink-soft">{t.flashcards.flip}</p>
           </div>
           <div className="flip-face flip-back card flex items-center justify-center overflow-auto border-brand bg-brand-soft/40 p-8 text-center shadow-lift">

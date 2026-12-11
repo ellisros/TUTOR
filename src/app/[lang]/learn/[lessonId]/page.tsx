@@ -41,7 +41,7 @@ export default async function LessonPage({ params }: PageProps<"/[lang]/learn/[l
       </nav>
 
       <header className="mb-10">
-        <h1 className="text-4xl font-extrabold sm:text-5xl">{lesson.title[locale]}</h1>
+        <h1 className="text-4xl sm:text-5xl">{lesson.title[locale]}</h1>
         <p className="mt-4 text-xl leading-relaxed text-ink-soft">{lesson.summary[locale]}</p>
         <div className="mt-5 flex flex-wrap gap-2">
           <span className="chip bg-surface text-ink-soft ring-1 ring-line">{fmt(t.learn.readTime, { n: lesson.minutes })}</span>

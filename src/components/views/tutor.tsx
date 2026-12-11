@@ -115,7 +115,7 @@ export function TutorView({ initialLesson, initialDraft }: { initialLesson: stri
       <div className="flex-1 space-y-4" aria-live="polite">
         {messages.length === 0 && (
           <div className="card flex flex-col items-center p-8 text-center">
-            <span className="flex size-14 items-center justify-center rounded-2xl bg-brand-soft text-brand-strong">
+            <span className="flex size-14 items-center justify-center rounded-lg bg-brand-soft text-brand-strong">
               <SparkIcon className="size-7" />
             </span>
             <div className="mt-6 flex flex-wrap justify-center gap-2">
@@ -129,7 +129,7 @@ export function TutorView({ initialLesson, initialDraft }: { initialLesson: stri
         )}
         {messages.map((m, i) =>
           m.role === "user" ? (
-            <div key={i} className="ml-auto max-w-[85%] rounded-3xl rounded-br-lg bg-ink px-5 py-3 text-white">
+            <div key={i} className="ml-auto max-w-[85%] rounded-lg rounded-br-lg bg-ink px-5 py-3 text-white">
               <span className="sr-only">{t.tutor.you}: </span>
               <p className="whitespace-pre-wrap">{m.content}</p>
             </div>
@@ -144,7 +144,7 @@ export function TutorView({ initialLesson, initialDraft }: { initialLesson: stri
       </div>
 
       {error && (
-        <p role="alert" className="mt-4 rounded-2xl bg-bad-soft px-4 py-3 text-bad">
+        <p role="alert" className="mt-4 rounded-lg bg-bad-soft px-4 py-3 text-bad">
           {error}
         </p>
       )}

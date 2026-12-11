@@ -49,7 +49,7 @@ export function ProgressView() {
                       const lp = p.lessons[id];
                       return (
                         <li key={id}>
-                          <Link href={`/${locale}/learn/${id}`} className="flex items-center gap-2 rounded-xl bg-paper px-3 py-2 text-sm hover:bg-brand-soft">
+                          <Link href={`/${locale}/learn/${id}`} className="flex items-center gap-2 rounded-lg bg-paper px-3 py-2 text-sm hover:bg-brand-soft">
                             <span className={`flex size-5 items-center justify-center rounded-full ${lp?.completedAt ? "bg-good text-white" : "border-2 border-line"}`}>
                               {lp?.completedAt && <CheckIcon className="size-3" />}
                             </span>

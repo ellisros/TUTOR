@@ -50,7 +50,7 @@ export function LessonActions({ lessonId, quiz }: { lessonId: string; quiz: stri
         <div className="mt-6 flex flex-wrap items-center gap-4" aria-live="polite">
           {checked ? (
             <>
-              <p className="font-display text-xl font-bold">{fmt(t.learn.quizScore, { score, max })}</p>
+              <p className="font-sans text-xl font-bold">{fmt(t.learn.quizScore, { score, max })}</p>
               <button
                 type="button"
                 className="btn btn-ghost"

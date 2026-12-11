@@ -76,7 +76,7 @@ export function QuestionView({ q, answer, onChange, reveal = false, number }: Pr
             const isRight = multi ? q.answers.includes(o.id) : q.answer === o.id;
             const state = reveal ? (isRight ? "right" : picked ? "wrong" : "idle") : picked ? "picked" : "idle";
             return (
-              <label key={o.id} className={`flex cursor-pointer items-center gap-3 rounded-2xl border-2 px-4 py-3 transition ${optionStyle(state)} ${locked ? "cursor-default" : ""}`}>
+              <label key={o.id} className={`flex cursor-pointer items-center gap-3 rounded-lg border-2 px-4 py-3 transition ${optionStyle(state)} ${locked ? "cursor-default" : ""}`}>
                 <input
                   type={multi ? "checkbox" : "radio"}
                   name={q.id}
@@ -126,7 +126,7 @@ export function QuestionView({ q, answer, onChange, reveal = false, number }: Pr
             const chosen = (answer as AnswerFor<"match"> | undefined)?.[pair.id] ?? "";
             const right = chosen === pair.id;
             return (
-              <div key={pair.id} className={`grid items-center gap-2 rounded-2xl border-2 px-4 py-3 sm:grid-cols-[10rem_1fr] ${reveal ? (right ? "border-good bg-good-soft" : "border-bad bg-bad-soft") : "border-line bg-surface"}`}>
+              <div key={pair.id} className={`grid items-center gap-2 rounded-lg border-2 px-4 py-3 sm:grid-cols-[10rem_1fr] ${reveal ? (right ? "border-good bg-good-soft" : "border-bad bg-bad-soft") : "border-line bg-surface"}`}>
                 <span className="font-semibold">{pair.left[locale]}</span>
                 <select
                   value={chosen}
@@ -160,7 +160,7 @@ export function QuestionView({ q, answer, onChange, reveal = false, number }: Pr
               onChange(next);
             };
             return (
-              <li key={id} className={`flex items-center gap-3 rounded-2xl border-2 px-4 py-2.5 ${reveal ? (right ? "border-good bg-good-soft" : "border-bad bg-bad-soft") : "border-line bg-surface"}`}>
+              <li key={id} className={`flex items-center gap-3 rounded-lg border-2 px-4 py-2.5 ${reveal ? (right ? "border-good bg-good-soft" : "border-bad bg-bad-soft") : "border-line bg-surface"}`}>
                 <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-paper text-sm font-bold">{idx + 1}</span>
                 <span className="flex-1">{item.text[locale]}</span>
                 {!locked && (
@@ -191,7 +191,7 @@ export function QuestionView({ q, answer, onChange, reveal = false, number }: Pr
             className="field leading-relaxed"
           />
           {reveal && (
-            <div className="rounded-2xl border border-line bg-paper p-4">
+            <div className="rounded-lg border border-line bg-paper p-4">
               <p className="font-bold">{t.tests.markScheme}</p>
               <p className="mb-3 text-sm text-ink-soft">{t.tests.selfMark}</p>
               <ul className="space-y-2">
@@ -221,7 +221,7 @@ export function QuestionView({ q, answer, onChange, reveal = false, number }: Pr
       )}
 
       {reveal && (
-        <p className="rounded-2xl bg-brand-soft/60 px-4 py-3 text-[0.975rem]">
+        <p className="rounded-lg bg-brand-soft/60 px-4 py-3 text-[0.975rem]">
           <strong>{t.tests.explanation}: </strong>
           {q.explanation[locale]}
         </p>

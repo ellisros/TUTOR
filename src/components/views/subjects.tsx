@@ -70,7 +70,7 @@ export function SubjectsView() {
         {kind !== "all" && t.subjects.kindNote[kind] && <p className="text-sm text-ink-soft">{t.subjects.kindNote[kind]}</p>}
       </div>
 
-      <p className="mb-6 rounded-2xl border border-dashed border-line px-4 py-3 text-sm text-ink-soft">{t.subjects.unverified}</p>
+      <p className="mb-6 rounded-lg border border-dashed border-line px-4 py-3 text-sm text-ink-soft">{t.subjects.unverified}</p>
 
       {!groups.length && <p className="text-ink-soft">{t.subjects.empty}</p>}
 

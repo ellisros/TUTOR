@@ -29,14 +29,14 @@ export function LessonReader({ standard, simple, t }: { standard: Block[]; simpl
   ];
   return (
     <>
-      <div role="group" aria-label={t.learn.levelLabel} className="mb-8 inline-flex rounded-full bg-surface p-1 ring-1 ring-line">
+      <div role="group" aria-label={t.learn.levelLabel} className="mb-8 inline-flex rounded-lg bg-surface p-1 ring-1 ring-line">
         {options.map(([value, label]) => (
           <button
             key={value}
             type="button"
             aria-pressed={level === value}
             onClick={() => setLevel(value)}
-            className={`rounded-full px-4 py-1.5 text-sm font-semibold transition ${level === value ? "bg-brand text-white" : "text-ink-soft hover:text-ink"}`}
+            className={`rounded-md px-4 py-1.5 text-sm font-semibold transition ${level === value ? "bg-brand text-white" : "text-ink-soft hover:text-ink"}`}
           >
             {label}
           </button>

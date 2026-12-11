@@ -22,7 +22,7 @@ export function LearnView() {
       <div className="space-y-12">
         {subjectIds.map((sid) => (
           <section key={sid}>
-            <h2 className="mb-5 text-2xl font-extrabold">{subjectById.get(sid)!.name[locale]}</h2>
+            <h2 className="mb-5 text-2xl">{subjectById.get(sid)!.name[locale]}</h2>
             <div className="space-y-5">
               {topics
                 .filter((tp) => tp.subjectId === sid)
@@ -51,7 +51,7 @@ export function LearnView() {
                             <li key={id}>
                               <Link
                                 href={`/${locale}/learn/${id}`}
-                                className="group flex items-center gap-3 rounded-2xl border border-line bg-paper px-4 py-3 transition hover:-translate-y-0.5 hover:border-brand hover:bg-surface"
+                                className="group flex items-center gap-3 rounded-lg border border-line bg-paper px-4 py-3 transition hover:-translate-y-0.5 hover:border-brand hover:bg-surface"
                               >
                                 <span className={`flex size-7 shrink-0 items-center justify-center rounded-full ${complete ? "bg-good text-white" : "border-2 border-line bg-surface"}`}>
                                   {complete && <CheckIcon className="size-4" />}
@@ -64,7 +64,7 @@ export function LearnView() {
                           );
                         })}
                         {tp.planned.map((title) => (
-                          <li key={title.en} className="flex items-center gap-3 rounded-2xl border border-dashed border-line px-4 py-3 text-ink-soft">
+                          <li key={title.en} className="flex items-center gap-3 rounded-lg border border-dashed border-line px-4 py-3 text-ink-soft">
                             <span className="size-7 shrink-0 rounded-full border-2 border-dashed border-line" />
                             <span className="flex-1">{title[locale]}</span>
                             <span className="text-sm">{t.learn.planned}</span>

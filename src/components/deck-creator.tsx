@@ -140,7 +140,7 @@ export function DeckCreator({ onDone }: { onDone: (deckId?: string) => void }) {
         </p>
         <ol className="space-y-2">
           {cards.map((c, i) => (
-            <li key={i} className="grid gap-2 rounded-2xl bg-paper p-3 sm:grid-cols-[1fr_1.6fr_auto]">
+            <li key={i} className="grid gap-2 rounded-lg bg-paper p-3 sm:grid-cols-[1fr_1.6fr_auto]">
               <input
                 value={c.front}
                 onChange={(e) => setCards(cards.map((x, j) => (j === i ? { ...x, front: e.target.value } : x)))}
@@ -172,7 +172,7 @@ export function DeckCreator({ onDone }: { onDone: (deckId?: string) => void }) {
       </div>
 
       {error && (
-        <p role="alert" className="rounded-2xl bg-bad-soft px-4 py-3 text-bad">
+        <p role="alert" className="rounded-lg bg-bad-soft px-4 py-3 text-bad">
           {error}
         </p>
       )}

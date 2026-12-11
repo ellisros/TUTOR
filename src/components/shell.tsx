@@ -19,9 +19,7 @@ const NAV = [
 
 function Wordmark() {
   return (
-    <span className="font-display text-2xl font-extrabold tracking-tight text-ink">
-      tutor<span className="text-accent">.</span>
-    </span>
+    <span className="marker font-display text-3xl text-ink">Tutor</span>
   );
 }
 
@@ -38,7 +36,7 @@ function LanguageSwitch({ className = "" }: { className?: string }) {
       // Saved on click, not in the proxy, because link prefetching would otherwise change it.
       onClick={() => (document.cookie = `${LOCALE_COOKIE}=${other}; path=/; max-age=31536000; samesite=lax`)}
       aria-label={t.common.switchToLabel}
-      className={`chip border border-line bg-surface px-3 py-1.5 text-ink hover:border-ink-soft ${className}`}
+      className={`chip border-[1.5px] border-ink bg-surface px-3 py-1.5 text-ink hover:bg-sun-soft ${className}`}
     >
       {t.common.switchTo}
     </Link>
@@ -59,7 +57,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
       </a>
 
       {/* Desktop sidebar */}
-      <aside className="sticky top-0 hidden h-dvh flex-col border-r border-line px-5 py-7 lg:flex">
+      <aside className="sticky top-0 hidden h-dvh flex-col border-r-[1.5px] border-ink bg-surface/80 px-5 py-7 lg:flex">
         <Link href={base} className="px-3">
           <Wordmark />
         </Link>
@@ -71,8 +69,8 @@ export function Shell({ children }: { children: React.ReactNode }) {
                 key={key}
                 href={base + href}
                 aria-current={active ? "page" : undefined}
-                className={`flex items-center gap-3 rounded-2xl px-3 py-2.5 font-semibold transition-colors ${
-                  active ? "bg-brand-soft text-brand-strong" : "text-ink-soft hover:bg-surface hover:text-ink"
+                className={`flex items-center gap-3 rounded-md px-3 py-2.5 font-semibold transition-colors ${
+                  active ? "marker-block text-ink" : "text-ink-soft hover:bg-surface hover:text-ink"
                 }`}
               >
                 <Icon className="size-5" />
@@ -84,8 +82,8 @@ export function Shell({ children }: { children: React.ReactNode }) {
         <div className="flex flex-col gap-3 border-t border-line pt-5">
           <Link
             href={`${base}/account`}
-            className={`flex items-center gap-3 rounded-2xl px-3 py-2 text-sm font-semibold ${
-              isActive("/account") ? "bg-brand-soft text-brand-strong" : "text-ink-soft hover:text-ink"
+            className={`flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-semibold ${
+              isActive("/account") ? "marker-block text-ink" : "text-ink-soft hover:text-ink"
             }`}
           >
             <UserIcon className="size-5 shrink-0" />
@@ -96,7 +94,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
       </aside>
 
       {/* Mobile header */}
-      <header className="sticky top-0 z-30 flex items-center justify-between border-b border-line bg-paper/90 px-4 py-3 backdrop-blur lg:hidden">
+      <header className="sticky top-0 z-30 flex items-center justify-between border-b-[1.5px] border-ink bg-paper/95 px-4 py-3 backdrop-blur lg:hidden">
         <Link href={base}>
           <Wordmark />
         </Link>
@@ -119,7 +117,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
       </main>
 
       {/* Mobile tab bar */}
-      <nav aria-label={t.nav.main} className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 border-t border-line bg-surface/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden">
+      <nav aria-label={t.nav.main} className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 border-t-[1.5px] border-ink bg-surface/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden">
         {NAV.slice(0, 5).map(({ href, key, Icon }) => {
           const active = isActive(href);
           return (
@@ -127,9 +125,11 @@ export function Shell({ children }: { children: React.ReactNode }) {
               key={key}
               href={base + href}
               aria-current={active ? "page" : undefined}
-              className={`flex flex-col items-center gap-0.5 py-2.5 text-[0.7rem] font-semibold ${active ? "text-brand" : "text-ink-soft"}`}
+              className={`flex flex-col items-center gap-0.5 py-2 text-[0.7rem] font-semibold ${active ? "text-ink" : "text-ink-soft"}`}
             >
-              <Icon className="size-6" />
+              <span className={`rounded-md px-3 py-0.5 ${active ? "marker-block" : ""}`}>
+                <Icon className="size-6" />
+              </span>
               <span className="max-w-full truncate px-1">{t.nav[key]}</span>
             </Link>
           );
@@ -143,7 +143,7 @@ export function PageHeader({ title, intro, children }: { title: string; intro?: 
   return (
     <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
       <div className="max-w-2xl">
-        <h1 className="text-3xl font-extrabold sm:text-4xl">{title}</h1>
+        <h1 className="text-3xl sm:text-4xl">{title}</h1>
         {intro && <p className="mt-2 text-ink-soft">{intro}</p>}
       </div>
       {children}

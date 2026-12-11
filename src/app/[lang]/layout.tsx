@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Atkinson_Hyperlegible_Next, Bricolage_Grotesque } from "next/font/google";
+import { Atkinson_Hyperlegible_Next, Young_Serif } from "next/font/google";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { AuthProvider } from "@/components/auth-provider";
@@ -11,7 +11,7 @@ import "../globals.css";
 
 // latin-ext covers Welsh letters such as ŵ and ŷ.
 const body = Atkinson_Hyperlegible_Next({ subsets: ["latin", "latin-ext"], variable: "--font-body" });
-const heading = Bricolage_Grotesque({ subsets: ["latin", "latin-ext"], variable: "--font-heading" });
+const heading = Young_Serif({ subsets: ["latin", "latin-ext"], weight: "400", variable: "--font-heading" });
 
 export function generateStaticParams() {
   return locales.map((lang) => ({ lang }));
